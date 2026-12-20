@@ -1,245 +1,196 @@
 import { Icons } from "@/components/icons";
-import { HomeIcon, NotebookIcon } from "lucide-react";
-import { ReactLight } from "@/components/ui/svgs/reactLight";
-import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
-import { Typescript } from "@/components/ui/svgs/typescript";
-import { Nodejs } from "@/components/ui/svgs/nodejs";
-import { Postgresql } from "@/components/ui/svgs/postgresql";
-import { Docker } from "@/components/ui/svgs/docker";
-import { Cplusplus } from "@/components/ui/svgs/cplusplus";
-import { Javascript } from "@/components/ui/svgs/javascript";
 
 export const DATA = {
   name: "Ashish Tiwari",
   initials: "AT",
   url: "https://ashishtiwari.dev",
   location: "Bhopal, India",
-  locationLink: "https://www.google.com/maps/place/bhopal",
+  locationLink: "https://www.google.com/maps/place/Bhopal,+Madhya+Pradesh",
+  role: "Full Stack Developer",
   description:
-    "Building software, exploring AI, and learning something new every day.",
+    "Full Stack Developer building backend systems, developer tools, and AI-powered products.",
+  heroLine:
+    "I enjoy turning complex engineering problems into practical software — from distributed workflows and containerized environments to AI-powered applications.",
   summary:
-    "I’m a software engineer who enjoys turning ideas into reliable products. My work spans full-stack development, backend systems, and AI-powered applications, with a growing interest in distributed systems and developer infrastructure. I learn best by building from scratch, solving problems as they appear, and continuously refining what I ship.",
+    "I am a Computer Science and Engineering undergraduate interested in full-stack development, backend engineering, distributed systems, and AI-powered applications.",
+  about:
+    "I enjoy building complete products, designing APIs, working with databases, and solving infrastructure-level engineering problems.",
   avatarUrl: "/me.jpeg",
-  skills: [
-    { name: "React", icon: ReactLight },
-    { name: "Next.js", icon: NextjsIconDark },
-    { name: "TypeScript", icon: Typescript },
-    { name: "Node.js", icon: Nodejs },
-    { name: "Postgres", icon: Postgresql },
-    { name: "Docker", icon: Docker },
-    { name: "C++", icon: Cplusplus },
-    { name: "JavaScript", icon: Javascript },
+  resumeUrl: "/Ashish_Tiwari_Resume.pdf",
+  email: "ashishinrewa@gmail.com",
+
+  skillGroups: [
+    { label: "Languages", items: ["C++", "JavaScript", "TypeScript"] },
+    { label: "Frontend", items: ["React", "Next.js", "Tailwind CSS"] },
+    {
+      label: "Backend",
+      items: ["Node.js", "Express.js", "REST APIs", "Authentication", "Microservices"],
+    },
+    {
+      label: "Databases & Caching",
+      items: ["PostgreSQL", "MongoDB", "Prisma", "Redis"],
+    },
+    {
+      label: "Infrastructure & Systems",
+      items: ["Docker", "Dockerode", "BullMQ", "WebSockets"],
+    },
+    {
+      label: "AI & LLM",
+      items: ["LangGraph", "Groq", "Gemini", "AI Agent Workflows"],
+    },
+    { label: "Tools", items: ["Git", "GitHub", "Turborepo", "Bun", "pnpm"] },
   ],
-  navbar: [
-    { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "/blog", icon: NotebookIcon, label: "Blog" },
+
+  featuredProjects: [
+    {
+      title: "MemeLab",
+      year: "2026",
+      category: "AI-powered Meme Discovery & Social Platform",
+      description:
+        "A full-stack social platform combining meme creation, social publishing, and an AI-powered trend discovery engine.",
+      technologies: ["TypeScript", "Next.js", "Express.js", "PostgreSQL", "Prisma", "Groq", "Gemini"],
+      highlights: [
+        "Multi-stage AI discovery pipeline covering trend discovery, normalization, deduplication, research, verification, scoring, and meme ideation, with structured-output validation across multiple LLM providers.",
+        "Modular backend with 9 modules, 44 route handlers, and 12 Prisma models; PostgreSQL-backed job coordination with heartbeat monitoring, recovery, and audit events.",
+        "12 frontend routes for meme and text publishing, with authentication, an interactive meme editor, likes, comments, and trending feeds.",
+      ],
+      liveUrl: "https://memelab-web-lime.vercel.app/",
+      githubUrl: "https://github.com/0xashishtiwari/memelab",
+      preview: "memelab" as const,
+    },
+    {
+      title: "CodeDock",
+      year: "2026",
+      category: "Cloud Development Environment",
+      description:
+        "A browser-based development environment that provisions isolated Docker workspaces and provides real-time terminal access and file management.",
+      technologies: [
+        "Next.js",
+        "TypeScript",
+        "Express",
+        "PostgreSQL",
+        "Prisma",
+        "Redis",
+        "BullMQ",
+        "Docker",
+        "WebSockets",
+      ],
+      highlights: [
+        "Three-service Turborepo monorepo (frontend, API, and background worker) with 30 REST endpoints covering authentication, projects, sandboxes, command execution, and filesystem management.",
+        "Asynchronous sandbox and command processing via 7 BullMQ job types on Redis queues, with three-attempt exponential backoff retries.",
+        "Real-time terminal streaming with xterm.js over WebSockets, ticket-based session authentication, and a VS Code-style file explorer with eight file operations.",
+      ],
+      liveUrl: "https://codedock-five.vercel.app/",
+      githubUrl: "https://github.com/0xashishtiwari/codedock",
+      preview: "codedock" as const,
+    },
   ],
+
+  archivedProjects: [
+    {
+      title: "ContractIQ",
+      year: "2026",
+      description:
+        "AI-powered contract review platform that analyzes PDF contracts, identifies risks, and generates professional reports using LLMs and automated workflows.",
+      technologies: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Gemini"],
+      highlights: [
+        "Analyzes PDF contract content using large language models.",
+        "Identifies risks within contracts.",
+        "Generates professional reports through automated workflows.",
+      ],
+      image: "/ContractIQ_image.png",
+      githubUrl: "https://github.com/0xashishtiwari/contractiq",
+    },
+    {
+      title: "SecureWhisper",
+      description:
+        "Anonymous messaging platform for receiving messages without revealing sender identities, with secure authentication and real-time workflows.",
+      technologies: ["Next.js", "TypeScript", "MongoDB", "NextAuth.js", "Tailwind CSS"],
+      highlights: [
+        "Receive messages without revealing sender identities.",
+        "Secure authentication for account access.",
+        "Real-time messaging workflows that maintain privacy.",
+      ],
+      image: "/SecureWhisper.png",
+      liveUrl: "https://securewhisper.ashishx.in",
+    },
+    {
+      title: "CheckInly",
+      year: "2025",
+      description:
+        "Full-stack property listing platform with secure authentication, image upload workflows, and a scalable REST API following the MVC pattern.",
+      technologies: ["Node.js", "Express.js", "MongoDB", "Mongoose", "Cloudinary"],
+      highlights: [
+        "Discover, create, and manage property listings.",
+        "Secure authentication and image upload workflows.",
+        "Scalable REST API architecture built around the MVC pattern.",
+      ],
+      image: "/checkInly.png",
+      githubUrl: "https://github.com/0xashishtiwari/checkinly",
+    },
+  ],
+
+  education: [
+    {
+      school: "Oriental Institute of Science and Technology, Bhopal",
+      href: "https://oriental.ac.in",
+      degree: "Bachelor of Technology in Computer Science and Engineering",
+      start: "2023",
+      end: "2027",
+      cgpa: "7.89",
+    },
+  ],
+
+  profiles: [
+    { label: "GitHub", handle: "@0xashishtiwari", href: "https://github.com/0xashishtiwari" },
+    { label: "LeetCode", handle: "@1xashishtiwari", href: "https://leetcode.com/u/1xashishtiwari/" },
+    { label: "Codolio", handle: "@heyashish", href: "https://codolio.com/profile/heyashish" },
+  ],
+
+  achievements: [
+    {
+      title: "AWS Academy Graduate — Cloud Foundations",
+      detail: "Completed AWS Academy Cloud Foundations curriculum.",
+    },
+    {
+      title: "Hackathon — JEC Kukas, Jaipur",
+      detail:
+        "Contributed to Local Eye, with AI-based image verification and cloud storage integration.",
+    },
+    {
+      title: "Departmental Coding Club",
+      detail: "Active member of the departmental coding club.",
+    },
+  ],
+
   contact: {
     email: "ashishinrewa@gmail.com",
-    tel: "+123456789",
     social: {
       GitHub: {
         name: "GitHub",
         url: "https://github.com/0xashishtiwari",
         icon: Icons.github,
-        navbar: true,
       },
-
       LinkedIn: {
         name: "LinkedIn",
-        url: "https://www.linkedin.com/in/ashiishtiwarii/",
+        url: "https://www.linkedin.com/in/ashiishtiwarii",
         icon: Icons.linkedin,
-
-        navbar: true,
+      },
+      LeetCode: {
+        name: "LeetCode",
+        url: "https://leetcode.com/u/1xashishtiwari/",
+        icon: Icons.leetcode,
       },
       X: {
         name: "X",
         url: "https://x.com/1xashishtiwari",
         icon: Icons.x,
-
-        navbar: false,
-      },
-      LeetCode: {
-        name: "LeetCode",
-        url: "https://leetcode.com/1xashishtiwari",
-        icon: Icons.leetcode,
-
-        navbar: false,
       },
       email: {
-        name: "Send Email",
+        name: "Email",
         url: "mailto:ashishinrewa@gmail.com",
         icon: Icons.email,
-
-        navbar: false,
       },
     },
   },
-
-  work: [
-
-    {
-      company: "Mitre Media",
-      href: "https://mitremedia.com/",
-      badges: [],
-      location: "Toronto, ON",
-      title: "Software Engineer",
-      logoUrl: "/mitremedia.png",
-      start: "May 2017",
-      end: "August 2017",
-      description:
-        "Designed and implemented a robust password encryption and browser cookie storage system in Ruby on Rails. Leveraged the Yahoo finance API to develop the dividend.com equity screener",
-    },
-  ],
-  education: [
-    {
-      school: "Oriental Institute of Science and Technology",
-      href: "https://oriental.ac.in",
-      degree: "Computer Science and Engineering",
-      logoUrl: "https://synques-dyn-cdn.s3.ap-south-1.amazonaws.com/oriental/images/favicon.webp",
-      start: "2023",
-      end: "2027",
-    },
-  ],
-  projects: [
-    {
-      title: "Relay",
-      href: "https://shorturl.at/NPcTJ",
-      dates: "Building",
-      active: true,
-      description:
-        "A multi-agent AI workspace that brings chat, coding, search, image generation, and document creation into one interface.",
-      technologies: ["TypeScript", "Next.js", "Node.js", "Redis", "LangChain"],
-      links: [
-        {
-          type: "Website",
-          href: "https://shorturl.at/NPcTJ",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/0xashishtiwari/relay",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "",
-      video: "",
-    },
-    {
-      title: "ContractIQ",
-      href: "https://github.com/0xashishtiwari/contractiq",
-      dates: "May 2026 - June 2026",
-      active: true,
-      description: "AI-powered contract review platform that analyzes PDF contracts, identifies risks, and generates professional reports using LLMs and automated workflows.",
-      technologies: [
-        "Next.js",
-        "TypeScript",
-        "PostgreSQL",
-        "Prisma",
-        "Trigger.dev",
-        "OpenAI",
-        "Gemini",
-        "TailwindCSS"
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "#",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/0xashishtiwari/contractiq",
-          icon: <Icons.github className="size-3" />,
-        }
-      ],
-      image: "/ContractIQ_image.png",
-      video:
-        "",
-    },
-    {
-      title: "Secure Whisper",
-      href: "https://securewhisper.ashishx.in",
-      dates: "December 2025 - January 2026",
-      active: true,
-      description:
-        "Anonymous messaging platform that enables users to receive messages without revealing sender identities. Built with secure authentication, scalable APIs, and real-time user workflows while maintaining privacy and ease of use.",
-      technologies: [
-        "Next.js",
-        "TypeScript",
-        "MongoDB",
-        "NextAuth.js",
-        "Tailwind CSS",
-        "React",
-        "JWT",
-        "REST APIs"
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://securewhisper.ashishx.in",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/0xashishtiwari/securewhisper",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "/SecureWhisper.png",
-      video: "#",
-    },
-    {
-      title: "Check Inly",
-      href: "https://github.com/0xashishtiwari/check-inly",
-      dates: "2024",
-      active: true,
-      description:
-        "Full-stack property listing platform that enables users to discover, create, and manage property listings. Built with secure authentication, image upload workflows, and a scalable REST API architecture following the MVC design pattern.",
-      technologies: [
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-        "Mongoose",
-        "Passport.js",
-        "Cloudinary",
-        "Multer",
-        "Bootstrap"
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://checkinly.ashishtiwari.dev",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/0xashishtiwari/checkinly",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "/checkInly.png",
-    }
-    ,
-
-  ],
-  hackathons: [
-    
-    {
-      title: "Portal Hackathon",
-      dates: "October 29, 2016",
-      location: "Kingston, Ontario",
-      description:
-        "Developed an internal widget for uploading assignments using Waterloo's portal app",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/portal-hackathon.png",
-      links: [
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/UWPortalSDK/crowmark",
-        },
-      ],
-    },
-  ],
 } as const;

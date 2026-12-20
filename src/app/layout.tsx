@@ -1,46 +1,25 @@
 import Navbar from "@/components/navbar";
+import OnekoCat from "@/components/oneko-cat";
 import { ThemeProvider } from "@/components/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Instrument_Sans, Fraunces, Geist_Mono, Instrument_Serif } from "next/font/google";
-import Link from "next/link";
+import { DM_Sans, Manrope } from "next/font/google";
+import { ArrowUp } from "lucide-react";
 import "./globals.css";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
-import IntroLoader from "@/components/DeerPreloader";
-import ArchitecturalEdges from "@/components/architectural-edges";
 
-// Sans — Instrument Sans: airy, editorial, generous apertures (replaces Inter)
-const instrumentSans = Instrument_Sans({
+// Body — DM Sans: warm, humanist, editorial at text sizes
+const dmSans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "700"],
   display: "swap",
 });
 
-// Display — Fraunces: soft editorial serif for hero & section headings
-const fraunces = Fraunces({
+// Headings — Manrope (variable, so weights like 650 render exactly)
+const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  style: ["normal", "italic"],
-});
-
-// Mono — Geist Mono: more open than JetBrains, less congested at small sizes
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400", "500"],
-  display: "swap",
-});
-
-// Editorial accent — Instrument Serif italic for “talk.” moments
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  variable: "--font-instrument",
-  weight: "400",
   display: "swap",
 });
 
@@ -48,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
 
   title: {
-    default: DATA.name,
+    default: `${DATA.name} — ${DATA.role}`,
     template: `%s | ${DATA.name}`,
   },
 
@@ -61,10 +40,10 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: `${DATA.name}`,
+    title: `${DATA.name} — ${DATA.role}`,
     description: DATA.description,
     url: DATA.url,
-    siteName: `${DATA.name}`,
+    siteName: DATA.name,
     locale: "en_US",
     type: "website",
   },
@@ -82,13 +61,9 @@ export const metadata: Metadata = {
   },
 
   twitter: {
-    title: `${DATA.name}`,
+    title: `${DATA.name} — ${DATA.role}`,
+    description: DATA.description,
     card: "summary_large_image",
-  },
-
-  verification: {
-    google: "",
-    yandex: "",
   },
 };
 
@@ -101,61 +76,50 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "relative flex min-h-screen flex-col bg-background font-sans antialiased",
-          instrumentSans.variable,
-          fraunces.variable,
-          geistMono.variable,
-          instrumentSerif.variable
+          "relative flex min-h-screen flex-col bg-background font-sans text-foreground antialiased",
+          dmSans.variable,
+          manrope.variable
         )}
       >
-        <ThemeProvider attribute="class" defaultTheme="light">
-          <TooltipProvider delayDuration={0}>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <Navbar />
+          <OnekoCat />
 
-            {/* Intro / Deer Preloader */}
-            <IntroLoader />
+          <div id="top" className="mx-auto w-full max-w-[800px] flex-1 px-5 sm:px-6">
+            {children}
+          </div>
 
-            {/* Background — warm paper, no cold slate gradient */}
-            <div className="absolute inset-0 top-0 left-0 right-0 h-[140px] overflow-hidden z-0">
-              <FlickeringGrid
-                className="h-full w-full opacity-[0.06] dark:opacity-[0.04]"
-                squareSize={2}
-                gridGap={3}
-                style={{
-                  maskImage:
-                    "linear-gradient(to bottom, black, transparent)",
-                  WebkitMaskImage:
-                    "linear-gradient(to bottom, black, transparent)",
-                }}
-              />
-            </div>
-
-            {/* Main content — more breathing room */}
-            <div className="relative z-10 mx-auto flex w-full flex-1 flex-col max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-              <div className="relative px-5 sm:px-7">
-                <ArchitecturalEdges />
-                {children}
+          <footer className="border-t border-border">
+            <div className="mx-auto flex w-full max-w-[800px] flex-col gap-3 px-5 pt-6 pb-12 text-[15px] text-muted-foreground sm:flex-row sm:items-start sm:justify-between sm:px-6">
+              <div>
+                <p>
+                  © {new Date().getFullYear()} {DATA.name}
+                </p>
+                <p className="mt-1 text-[13px] text-muted-foreground/70">
+                  Designed &amp; built by Ashish.
+                </p>
               </div>
+              <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <span>
+                  {DATA.location} ·{" "}
+                  <a
+                    href={`mailto:${DATA.contact.email}`}
+                    className="link-underline transition-colors hover:text-accent-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {DATA.contact.email}
+                  </a>
+                </span>
+                <span aria-hidden>·</span>
+                <a
+                  href="#top"
+                  className="link-underline inline-flex items-center gap-1 font-medium transition-colors hover:text-accent-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Back to top
+                  <ArrowUp className="size-3.5" aria-hidden />
+                </a>
+              </p>
             </div>
-
-            <footer className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-20 sm:px-6">
-              <div className="flex flex-col items-center justify-between gap-3 border-t border-border/40 pt-5 text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70 sm:flex-row">
-                <p>© {new Date().getFullYear()} Ashish Tiwari</p>
-
-                <div className="flex items-center gap-4">
-                  <Link href="/" className="transition-colors hover:text-foreground">Home</Link>
-                  <Link href="/blog" className="transition-colors hover:text-foreground">Blog</Link>
-                  <Link href="/rss.xml" className="transition-colors hover:text-foreground">RSS</Link>
-                  <Link href={DATA.contact.social.GitHub.url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-foreground">GitHub</Link>
-                  <Link href={DATA.contact.social.LinkedIn.url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-foreground">LinkedIn</Link>
-                </div>
-              </div>
-            </footer>
-
-            {/* Navbar */}
-            <Navbar />
-
-          
-          </TooltipProvider>
+          </footer>
         </ThemeProvider>
       </body>
     </html>

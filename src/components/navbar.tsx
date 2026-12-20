@@ -1,104 +1,88 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Dock, DockIcon } from "@/components/magicui/dock";
-import { ModeToggle } from "@/components/mode-toggle";
-import { Separator } from "@/components/ui/separator";
-import {
-  Tooltip,
-  TooltipArrow,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
 import { DATA } from "@/data/resume";
+import { ModeToggle } from "@/components/mode-toggle";
+import { CatToggle } from "@/components/oneko-cat";
+import { cn } from "@/lib/utils";
 
-type DockItem = {
-  href: string;
-  label: string;
-  icon: React.ComponentType<{ className?: string }>;
-};
+const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/#currently" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Blog", href: "/blog" },
+] as const;
 
-const dockItems: DockItem[] = [
-  ...DATA.navbar.map((item) => ({
-    href: item.href,
-    label: item.label,
-    icon: item.icon as DockItem["icon"],
-  })),
-  ...Object.values(DATA.contact.social)
-    .filter((social) => social.navbar)
-    .map((social) => ({
-      href: social.url,
-      label: social.name,
-      icon: social.icon as DockItem["icon"],
-    })),
-];
+const linkClass =
+  "link-underline pb-0.5 text-base font-medium transition-colors hover:text-accent-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none";
+
+// Scrolled state via useSyncExternalStore: passive listener, automatic
+// cleanup on unmount, and no hydration mismatch (server snapshot = false).
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true });
+  return () => window.removeEventListener("scroll", onChange);
+}
+
+function getScrolledSnapshot() {
+  return window.scrollY > 8;
+}
+
+function getServerSnapshot() {
+  return false;
+}
 
 export default function Navbar() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 640);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
+  const pathname = usePathname();
+  const onBlog = pathname.startsWith("/blog");
+  const scrolled = useSyncExternalStore(
+    subscribeToScroll,
+    getScrolledSnapshot,
+    getServerSnapshot
+  );
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-30 flex justify-center px-3 sm:bottom-5 sm:px-4">
-      <Dock
-        magnification={isMobile ? 44 : undefined}
-        distance={isMobile ? 90 : undefined}
-        className="pointer-events-auto relative mx-auto flex h-[52px] w-fit max-w-[min(88vw,22rem)] items-end gap-1 rounded-full border border-border/50 bg-white/75 px-2 py-1.5 shadow-[0_8px_32px_-16px_rgba(15,23,42,0.14),0_2px_8px_-4px_rgba(15,23,42,0.08)] backdrop-blur-xl supports-[backdrop-filter]:bg-white/70 dark:border-white/[0.08] dark:bg-[oklch(0.205_0_0)]/85 dark:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.6)]">
-        {dockItems.map((item) => {
-          const isExternal = item.href.startsWith("http");
-          return (
-            <Tooltip key={item.href}>
-              <TooltipTrigger asChild>
-                <Link
-                  href={item.href}
-                  aria-label={item.label}
-                  target={isExternal ? "_blank" : undefined}
-                  rel={isExternal ? "noopener noreferrer" : undefined}
-                  prefetch={!isExternal}
-                  className="shrink-0"
-                >
-                  <DockIcon className="cursor-pointer rounded-full border border-border/40 bg-white text-muted-foreground/80 shadow-sm ring-0 transition-colors duration-200 hover:border-border hover:bg-white hover:text-foreground hover:shadow-md active:scale-[0.96] dark:border-white/10 dark:bg-white/[0.06] dark:text-muted-foreground dark:hover:border-white/15 dark:hover:bg-white/[0.10] dark:hover:text-foreground">
-                    <item.icon className="size-full rounded-full object-contain p-[1px]" />
-                  </DockIcon>
-                </Link>
-              </TooltipTrigger>
-              <TooltipContent
-                side="top"
-                sideOffset={10}
-                className="rounded-lg border border-border/50 bg-foreground px-2.5 py-1 text-xs font-medium tracking-tight text-background shadow-[0_8px_24px_-12px_rgba(0,0,0,0.2)]"
+    <header
+      className={cn(
+        "sticky top-0 z-40 w-full transition-[background-color,border-color] duration-200 ease-out motion-reduce:transition-none",
+        scrolled
+          ? "border-b border-border/60 bg-background/70 backdrop-blur-md"
+          : "border-b border-transparent bg-transparent"
+      )}
+    >
+      <div className="mx-auto flex h-16 w-full max-w-[800px] items-center justify-end px-5 sm:px-6">
+        <nav aria-label="Primary" className="flex items-center gap-7">
+          {NAV_LINKS.map((link) => {
+            const active =
+              link.href === "/blog" ? onBlog : link.href === "/" ? pathname === "/" : false;
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  linkClass,
+                  link.label === "Home" && "hidden min-[420px]:inline",
+                  active ? "text-accent-solid" : "text-muted-foreground"
+                )}
               >
-                <p>{item.label}</p>
-                <TooltipArrow className="fill-foreground" />
-              </TooltipContent>
-            </Tooltip>
-          );
-        })}
-        <Separator
-          orientation="vertical"
-          className="mx-1 h-6 w-px shrink-0 self-center bg-border/50 dark:bg-white/10"
-        />
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <DockIcon className="cursor-pointer rounded-full border border-border/40 bg-white text-muted-foreground/80 shadow-sm ring-0 transition-colors duration-200 hover:border-border hover:bg-white hover:text-foreground hover:shadow-md active:scale-[0.96] dark:border-white/10 dark:bg-white/[0.06] dark:text-muted-foreground dark:hover:border-white/15 dark:hover:bg-white/[0.10] dark:hover:text-foreground">
-              <ModeToggle className="size-full cursor-pointer rounded-full" />
-            </DockIcon>
-          </TooltipTrigger>
-          <TooltipContent
-            side="top"
-            sideOffset={10}
-            className="rounded-lg border border-border/50 bg-foreground px-2.5 py-1 text-xs font-medium tracking-tight text-background shadow-[0_8px_24px_-12px_rgba(0,0,0,0.2)]"
+                {link.label}
+              </Link>
+            );
+          })}
+          <a
+            href={DATA.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline pb-0.5 text-base font-medium text-muted-foreground transition-colors hover:text-accent-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
           >
-            <p>Theme</p>
-            <TooltipArrow className="fill-foreground" />
-          </TooltipContent>
-        </Tooltip>
-      </Dock>
-    </div>
+            Resume
+          </a>
+          <CatToggle />
+          <ModeToggle className="-ml-1 -mr-2" />
+        </nav>
+      </div>
+    </header>
   );
 }

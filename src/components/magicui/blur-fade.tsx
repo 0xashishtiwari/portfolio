@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, Variants, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView, Variants, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 import { MOTION } from "@/lib/motion";
 

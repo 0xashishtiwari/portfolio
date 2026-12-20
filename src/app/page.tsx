@@ -1,220 +1,302 @@
-/* eslint-disable @next/next/no-img-element */
-"use client";
-
-import BlurFade from "@/components/magicui/blur-fade";
-import { DATA } from "@/data/resume";
+import Image from "next/image";
 import Link from "next/link";
-import Markdown from "react-markdown";
-
-import ContactSection from "@/components/section/contact-section";
-import ProjectsSection from "@/components/section/projects-section";
-import GitHubSection from "@/components/section/github-section";
-import LeetCodeSection from "@/components/section/leetcode-section";
-
+import { allPosts } from "content-collections";
 import { ArrowUpRight } from "lucide-react";
-import { Icons } from "@/components/icons";
-import { MOTION } from "@/lib/motion";
-import { useSound } from "@/lib/sound";
+import { DATA } from "@/data/resume";
+import SectionHeading from "@/components/section-heading";
+import Reveal from "@/components/reveal";
+import SectionDivider from "@/components/section-divider";
+import CurrentlySection from "@/components/section/currently-section";
+import ProjectsSection from "@/components/section/projects-section";
+import ContactSection from "@/components/section/contact-section";
 
-const BLUR_FADE_DELAY = 0.04;
+const inlineLink =
+  "link-underline transition-colors hover:text-accent-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-const socialLinks = [
-  { label: "Resume", href: "/resume.pdf", icon: Icons.resume },
-  { label: "GitHub", href: "https://github.com/0xashishtiwari", icon: Icons.github },
-  { label: "LinkedIn", href: "https://linkedin.com/in/ashiishtiwarii", icon: Icons.linkedin },
-  { label: "LeetCode", href: "https://leetcode.com/1xashishtiwari", icon: Icons.leetcode },
-];
-
-import RetroComputer from "@/components/retro-computer";
-import Magnetic from "@/components/magnetic";
-import { ReactDark } from "@/components/ui/svgs/reactDark";
-import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+function latestPosts() {
+  return [...allPosts]
+    .sort((a, b) => (new Date(a.publishedAt) > new Date(b.publishedAt) ? -1 : 1))
+    .slice(0, 3);
+}
 
 export default function Page() {
-  const { play } = useSound();
-  const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const posts = latestPosts();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const isDark = mounted && resolvedTheme === "dark";
   return (
-    <main className="relative flex min-h-dvh flex-col gap-12 pb-10 sm:gap-16">
-      {/* Hero — airy, editorial */}
-      <section id="hero" className="relative pt-2 sm:pt-4">
-        <RetroComputer />
-        <div className="mx-auto w-full max-w-3xl">
-          <div className="flex flex-col gap-4 py-4 sm:py-6">
-            <BlurFade delay={0} yOffset={8} duration={MOTION.duration.slow} blur="4px">
-              <p className="section-label mb-1">Hello, I&apos;m</p>
-            </BlurFade>
-
-            <BlurFade delay={0.06} yOffset={8} duration={MOTION.duration.slow}>
-              <h1
-                className="text-[42px] font-medium leading-[0.92] tracking-[-0.03em] text-foreground sm:text-[54px] lg:text-[60px] lg:leading-[0.92]"
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 600,
-                }}
-              >
-                Ashish
-                <span className="font-normal opacity-80" style={{ fontFamily: "var(--font-instrument)", fontStyle: "italic" }}>
-                  .
-                </span>
+    <main className="flex flex-col gap-6 pb-16 sm:gap-7">
+      {/* ── Introduction ─────────────────────────────────── */}
+      <section id="intro" className="pt-6 sm:pt-9" aria-label="Introduction">
+        <Reveal>
+          <div className="flex items-center gap-4 sm:gap-5">
+            <div className="relative size-20 shrink-0 overflow-hidden rounded-full ring-1 ring-border">
+              <Image
+                src={DATA.avatarUrl}
+                alt={DATA.name}
+                fill
+                sizes="80px"
+                className="object-cover"
+                priority
+              />
+            </div>
+            <div className="min-w-0">
+              <h1 className="text-[clamp(1.75rem,4.5vw,2.25rem)] leading-[1.15] tracking-tight text-foreground [font-weight:650]">
+                {DATA.name}
               </h1>
-            </BlurFade>
-
-            <BlurFade delay={0.12} yOffset={6} duration={MOTION.duration.normal}>
-              <p className="max-w-none whitespace-normal text-[18px] font-normal leading-[1.85] tracking-[-0.008em] text-muted-foreground antialiased sm:whitespace-nowrap sm:text-[18.5px] sm:leading-[1.85]">
-                {DATA.description}
+              <p className="mt-1.5 text-[clamp(1rem,1.5vw,1.125rem)] font-medium leading-[1.5] text-muted-foreground">
+                Computer Science undergraduate · Full Stack Developer · India
               </p>
-            </BlurFade>
+            </div>
+          </div>
 
-            <BlurFade delay={0.18} yOffset={4} duration={MOTION.duration.normal}>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                {socialLinks.map(({ label, href, icon: Icon }) => (
-                  <Magnetic key={label} strength={7} field={14} className="shrink-0">
-                    <Link
-                      href={href}
+          <p className="mt-6 max-w-xl text-[clamp(1.0625rem,2vw,1.125rem)] leading-[1.6] text-muted-foreground">
+            I build software, explore systems, and experiment with ideas. I enjoy
+            working across backend engineering, developer tools, distributed
+            workflows, and AI-powered applications.
+          </p>
+
+          <p className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-base font-medium text-muted-foreground">
+            <a href={`mailto:${DATA.contact.email}`} className={inlineLink}>
+              Email
+            </a>
+            <span aria-hidden>·</span>
+            <a
+              href={DATA.contact.social.GitHub.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={inlineLink}
+            >
+              GitHub
+            </a>
+            <span aria-hidden>·</span>
+            <a
+              href={DATA.contact.social.LinkedIn.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={inlineLink}
+            >
+              LinkedIn
+            </a>
+            <span aria-hidden>·</span>
+            <a
+              href={DATA.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={inlineLink}
+            >
+              Resume
+            </a>
+          </p>
+        </Reveal>
+      </section>
+
+      <SectionDivider />
+
+      {/* ── Currently ────────────────────────────────────── */}
+      <CurrentlySection />
+
+      <SectionDivider />
+
+      {/* ── Projects ─────────────────────────────────────── */}
+      <ProjectsSection />
+
+      <SectionDivider />
+
+      {/* ── About ────────────────────────────────────────── */}
+      <Reveal>
+        <section id="about" aria-labelledby="about-heading">
+          <SectionHeading title="About" className="text-[26px]" />
+          <h2 id="about-heading" className="sr-only">
+            About
+          </h2>
+          <div className="mt-6 max-w-[740px] space-y-[18px] text-[clamp(1.0625rem,2vw,1.125rem)] leading-[1.7] text-muted-foreground">
+            <p>
+              I&apos;m a Computer Science undergraduate at the Oriental Institute of
+              Science and Technology, Bhopal, with a strong interest in backend
+              engineering and building software that solves real problems.
+            </p>
+            <p>
+              I enjoy working with APIs, databases, distributed workflows, and
+              developer tools. Most of my learning happens through building things
+              from scratch, understanding how systems work under the hood, and
+              figuring out how to make them better.
+            </p>
+            <p>
+              Recently, I&apos;ve been exploring AI-powered applications, working
+              with LLMs, multi-provider pipelines, and agent-based workflows.
+              I&apos;m particularly interested in using AI where it adds real
+              value, rather than forcing it into everything.
+            </p>
+            <p>
+              Outside of building projects, I spend time solving problems on
+              LeetCode, exploring new technologies, and experimenting with ideas
+              that might turn into something interesting.
+            </p>
+          </div>
+        </section>
+      </Reveal>
+
+      <SectionDivider />
+
+      {/* ── Technical interests ──────────────────────────── */}
+      <Reveal>
+        <section id="interests" aria-labelledby="interests-heading">
+          <SectionHeading title="Technical interests" />
+          <h2 id="interests-heading" className="sr-only">
+            Technical interests
+          </h2>
+          <div className="mt-6 space-y-5 text-base leading-relaxed">
+            {DATA.skillGroups.map((group) => (
+              <p key={group.label}>
+                <span className="font-medium text-foreground">{group.label}</span>
+                <span className="text-muted-foreground"> — {group.items.join(", ")}</span>
+              </p>
+            ))}
+          </div>
+        </section>
+      </Reveal>
+
+      <SectionDivider />
+
+      {/* ── Education ────────────────────────────────────── */}
+      <Reveal>
+        <section id="education" aria-labelledby="education-heading">
+          <SectionHeading title="Education" />
+          <h2 id="education-heading" className="sr-only">
+            Education
+          </h2>
+          <div className="mt-6">
+            {DATA.education.map((edu) => (
+              <div key={edu.school} className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                    <a
+                      href={edu.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={label}
-                      onMouseEnter={() => play("hover")}
-                      onFocus={() => play("hover")}
-                      className="group inline-flex h-9 items-center gap-2.5 rounded-full border border-border/60 bg-card/40 px-3.5 pr-4 text-foreground shadow-sm backdrop-blur-sm transition-all duration-200 ease-out hover:-translate-y-px hover:border-foreground/15 hover:bg-foreground hover:text-background hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                      className="underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <span className="flex size-6 items-center justify-center rounded-full bg-background text-foreground ring-1 ring-border/60 transition-colors duration-200 group-hover:bg-background/15 group-hover:text-background group-hover:ring-white/20 motion-reduce:transition-none">
-                        <Icon className="size-3.5 shrink-0" />
-                      </span>
-                      <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em]">
-                        {label}
-                      </span>
-                    </Link>
-                  </Magnetic>
-                ))}
+                      {edu.school}
+                    </a>
+                  </h3>
+                  <p className="mt-1 text-base text-muted-foreground">
+                    {edu.degree} · CGPA {edu.cgpa}
+                  </p>
+                </div>
+                <p className="shrink-0 pt-0.5 text-right text-base font-medium tabular-nums text-muted-foreground">
+                  {edu.start} – {edu.end}
+                </p>
               </div>
-            </BlurFade>
-          </div>
-        </div>
-      </section>
+            ))}
 
-      {/* About — roomy measure */}
-      <BlurFade delay={0.04} yOffset={12} duration={MOTION.duration.slow} inView inViewMargin="-60px">
-        <section id="about">
-          <div className="flex min-h-0 flex-col gap-y-5">
-            <h2 className="section-label">About</h2>
-            <div className="prose max-w-[64ch] text-pretty font-sans text-[17px] font-normal leading-[1.8] tracking-[-0.01em] text-muted-foreground dark:prose-invert">
-              <Markdown>{DATA.summary}</Markdown>
-            </div>
+            <ul className="mt-6 space-y-2 text-base leading-relaxed text-muted-foreground">
+              {DATA.achievements.map((item) => (
+                <li key={item.title}>
+                  <span className="font-medium text-foreground">{item.title}.</span>{" "}
+                  {item.detail}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
-      </BlurFade>
+      </Reveal>
 
-      {/* Education — single reveal, items static */}
-      <BlurFade delay={0.04} yOffset={12} duration={MOTION.duration.slow} inView inViewMargin="-50px">
-        <section id="education">
-          <div className="flex min-h-0 flex-col gap-y-4">
-            <h2 className="section-label">Education</h2>
-            <div className="flex flex-col gap-3">
-              {DATA.education.map((education) => (
+      {/* ── Writing ──────────────────────────────────────── */}
+      {posts.length > 0 && (
+        <>
+          <SectionDivider />
+          <Reveal>
+            <section id="writing" aria-labelledby="writing-heading">
+            <SectionHeading
+              title="Writing"
+              right={
                 <Link
-                  key={education.school}
-                  href={education.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col gap-1.5 overflow-hidden rounded-2xl border border-border/70 bg-card/40 p-3 transition-all duration-200 ease-out hover:-translate-y-px hover:border-border hover:bg-card/80 hover:shadow-[0_8px_24px_-16px_rgba(15,23,42,0.12)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:gap-4 sm:p-4"
+                  href="/blog"
+                  className="text-base font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
-                    {education.logoUrl ? (
-                      <img
-                        src={education.logoUrl}
-                        alt={education.school}
-                        className="size-8 flex-none rounded-full border border-border bg-white/80 p-1 object-contain sm:size-9 sm:p-1.5"
-                      />
-                    ) : (
-                      <div className="size-8 flex-none rounded-full border border-border bg-muted sm:size-9" />
-                    )}
-                    <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <div className="flex items-center gap-1.5">
-                        <span className="truncate text-[14px] font-medium leading-none tracking-[-0.01em] text-foreground sm:text-[15px]">
-                          {education.school}
+                  All posts
+                </Link>
+              }
+            />
+            <h2 id="writing-heading" className="sr-only">
+              Writing
+            </h2>
+            <ul className="mt-6 flex flex-col gap-5">
+              {posts.map((post, i) => {
+                const slug = post._meta.path.replace(/\.mdx$/, "");
+                return (
+                  <li key={slug}>
+                    <Link
+                      href={`/blog/${slug}`}
+                      className="group -mx-2 flex items-baseline justify-between gap-4 rounded-sm px-2 py-1.5 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
+                    >
+                      <span className="flex min-w-0 items-baseline gap-3">
+                        <span
+                          aria-hidden
+                          className="w-7 shrink-0 text-sm font-medium tabular-nums text-muted-foreground/60 transition-colors group-hover:text-accent-solid"
+                        >
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="min-w-0 text-[17px] font-medium text-foreground transition-colors group-hover:text-accent-solid">
+                          {post.title}
                         </span>
                         <ArrowUpRight
-                          className="size-3 shrink-0 text-muted-foreground opacity-60 transition-transform duration-200 ease-out group-hover:translate-x-[3px] group-hover:-translate-y-[2px] group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
+                          className="size-4 shrink-0 translate-y-0.5 text-accent-solid opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
                           aria-hidden
                         />
-                      </div>
-                      <span className="truncate text-[13px] leading-none tracking-[-0.008em] text-muted-foreground sm:text-[13.5px]">
-                        Computer Science and Engineering
                       </span>
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 items-center whitespace-nowrap pl-[42px] font-mono text-[11px] tabular-nums tracking-wide text-muted-foreground/80 sm:pl-0 sm:text-[12px]">
-                    {education.start} - {education.end}
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      </BlurFade>
-
-      {/* Skills — single reveal, individual hover is CSS only */}
-      <BlurFade delay={0.04} yOffset={12} duration={MOTION.duration.slow} inView inViewMargin="-50px">
-        <section id="skills">
-          <div className="flex min-h-0 flex-col gap-y-4">
-            <h2 className="section-label">Skills</h2>
-            <div className="flex flex-wrap gap-1.5 sm:gap-2">
-              {DATA.skills.map((skill) => {
-                // React ships separate light/dark brand marks; the Next.js
-                // badge is a black disc that vanishes on dark, so invert it.
-                const Icon =
-                  skill.name === "React" && isDark ? ReactDark : skill.icon;
-                const themeClass =
-                  skill.name === "Next.js" ? "dark:invert" : "";
-                return (
-                  <div
-                    key={skill.name}
-                    className="flex h-9 w-fit items-center gap-2 rounded-full border border-border/80 bg-background/70 px-3.5 shadow-[0_12px_25px_-22px_rgba(15,23,42,0.65)] transition-all duration-200 ease-out hover:-translate-y-px hover:border-border hover:shadow-[0_10px_20px_-18px_rgba(15,23,42,0.2)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:h-10 sm:gap-2.5 sm:px-4"
-                  >
-                    {<Icon className={`size-4 overflow-hidden rounded object-contain sm:size-[18px] ${themeClass}`} />}
-                    <span className="text-[14px] font-medium tracking-[-0.01em] text-foreground sm:text-[15px]">{skill.name}</span>
-                  </div>
+                      <span className="shrink-0 text-base font-medium tabular-nums text-muted-foreground">
+                        {post.publishedAt}
+                      </span>
+                    </Link>
+                  </li>
                 );
               })}
-            </div>
-          </div>
-        </section>
-      </BlurFade>
+            </ul>
+            </section>
+          </Reveal>
+        </>
+      )}
 
-      {/* GitHub — single reveal */}
-      <BlurFade delay={0.04} yOffset={12} duration={MOTION.duration.slow} inView inViewMargin="-50px">
-        <section id="github">
-          <GitHubSection />
-        </section>
-      </BlurFade>
+      <SectionDivider />
 
-      {/* LeetCode — single reveal */}
-      <BlurFade delay={0.04} yOffset={12} duration={MOTION.duration.slow} inView inViewMargin="-50px">
-        <section id="leetcode">
-          <LeetCodeSection />
+      {/* ── Coding ───────────────────────────────────────── */}
+      <Reveal>
+        <section id="coding" aria-labelledby="coding-heading">
+          <SectionHeading title="Coding" />
+          <h2 id="coding-heading" className="sr-only">
+            Coding
+          </h2>
+          <ul className="mt-6 grid max-w-[620px] gap-5 sm:grid-cols-3 sm:gap-6">
+            {DATA.profiles.map((profile) => (
+              <li key={profile.label}>
+                <a
+                  href={profile.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${profile.label} ${profile.handle}`}
+                  className="group block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span className="flex items-center gap-1.5 font-display text-[19px] font-medium tracking-tight text-foreground transition-colors group-hover:text-accent-solid">
+                    {profile.label}
+                    <ArrowUpRight
+                      className="size-3.5 translate-y-px text-muted-foreground/60 transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-solid motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
+                      aria-hidden
+                    />
+                  </span>
+                  <span className="mt-1 block text-base text-muted-foreground">
+                    {profile.handle}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
-      </BlurFade>
+      </Reveal>
 
-      {/* Projects — single reveal */}
-      <BlurFade delay={0.04} yOffset={12} duration={MOTION.duration.slow} inView inViewMargin="-50px">
-        <section id="projects">
-          <ProjectsSection />
-        </section>
-      </BlurFade>
+      <SectionDivider />
 
-      {/* Contact — owns its own entrance + copy transition, no outer BlurFade */}
-      <section id="contact">
-        <ContactSection />
-      </section>
+      {/* ── Contact ──────────────────────────────────────── */}
+      <ContactSection />
     </main>
   );
 }

@@ -5,8 +5,8 @@ import type { ReactNode } from "react";
 
 /**
  * Single, restrained scroll-reveal used across the homepage.
- * Fades content in once; collapses to a plain opacity change
- * for reduced-motion users.
+ * Fades content up with a slight blur that resolves as it enters —
+ * once only. Collapses to a plain opacity change for reduced-motion users.
  */
 export default function Reveal({
   children,
@@ -22,8 +22,14 @@ export default function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={
+        reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, filter: "blur(6px)" }
+      }
+      whileInView={
+        reduceMotion
+          ? { opacity: 1 }
+          : { opacity: 1, y: 0, filter: "blur(0px)" }
+      }
       viewport={{ once: true, margin: "-60px" }}
       transition={{
         duration: reduceMotion ? 0.15 : 0.5,

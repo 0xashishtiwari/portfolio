@@ -66,7 +66,7 @@ export function CatToggle() {
       aria-label={enabled ? "Hide cat companion" : "Show cat companion"}
       title="Cat companion"
       className={cn(
-        "inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-accent-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+        "inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-[color,transform] hover:text-accent-solid active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
         "[@media(pointer:coarse)]:hidden",
         "[@media(prefers-reduced-motion:reduce)]:hidden"
       )}
@@ -80,7 +80,9 @@ export function CatToggle() {
 /* Original Oneko.js loader                                            */
 /*                                                                     */
 /* Loads the unmodified upstream script from /oneko/oneko.js (pinned   */
-/* copy in public/oneko/, commit d41f4e5) exactly once per enable.     */
+/* copy in public/oneko/, commit d41f4e5) exactly once per enable. The  */
+/* sprite GIF itself is recolored ginger (same frames/transparency)    */
+/* so the cat reads as a warm orange cat instead of blank white.       */
 /* The script is a classic script, so document.currentScript is the   */
 /* injected element during execution and it reads the sprite URL from */
 /* data-cat. Removing #oneko makes the original script clear its own  */

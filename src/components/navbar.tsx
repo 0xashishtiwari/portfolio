@@ -16,7 +16,7 @@ const NAV_LINKS = [
 ] as const;
 
 const linkClass =
-  "link-underline pb-0.5 text-base font-medium transition-colors hover:text-accent-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none";
+  "link-underline pb-0.5 text-[15px] font-medium transition-[color,transform] hover:text-accent-solid active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:text-base";
 
 // Scrolled state via useSyncExternalStore: passive listener, automatic
 // cleanup on unmount, and no hydration mismatch (server snapshot = false).
@@ -52,7 +52,7 @@ export default function Navbar() {
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-[800px] items-center justify-end px-5 sm:px-6">
-        <nav aria-label="Primary" className="flex items-center gap-7">
+        <nav aria-label="Primary" className="flex items-center gap-4 min-[420px]:gap-6 sm:gap-7">
           {NAV_LINKS.map((link) => {
             const active =
               link.href === "/blog" ? onBlog : link.href === "/" ? pathname === "/" : false;
@@ -75,7 +75,7 @@ export default function Navbar() {
             href={DATA.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-underline pb-0.5 text-base font-medium text-muted-foreground transition-colors hover:text-accent-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
+            className="link-underline hidden pb-0.5 text-[15px] font-medium text-muted-foreground transition-[color,transform] hover:text-accent-solid active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none min-[420px]:inline sm:text-base"
           >
             Resume
           </a>

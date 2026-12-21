@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 import { DATA } from "@/data/resume";
 import SectionHeading from "@/components/section-heading";
 import Reveal from "@/components/reveal";
@@ -8,29 +8,19 @@ type ProjectRowData = {
   description: string;
   year?: string;
   technologies: readonly string[];
-  highlights: readonly string[];
   liveUrl?: string;
   githubUrl?: string;
   href: string;
 };
 
+// Featured projects already live under "Currently" above — listing them
+// again here only repeats the same text. This section is the rest.
 const rows: ProjectRowData[] = [
-  ...DATA.featuredProjects.map((p) => ({
-    title: p.title,
-    description: p.description,
-    year: p.year,
-    technologies: p.technologies,
-    highlights: p.highlights,
-    liveUrl: p.liveUrl,
-    githubUrl: p.githubUrl,
-    href: p.liveUrl,
-  })),
   ...DATA.archivedProjects.map((p) => ({
     title: p.title,
     description: p.description,
     year: "year" in p ? p.year : undefined,
     technologies: p.technologies,
-    highlights: p.highlights,
     liveUrl: "liveUrl" in p ? p.liveUrl : undefined,
     githubUrl: "githubUrl" in p ? p.githubUrl : undefined,
     href:
@@ -56,10 +46,16 @@ export default function ProjectsSection() {
       </h2>
       <Reveal className="mt-[22px]">
         <ul className="flex flex-col gap-10 sm:gap-11">
-          {rows.map((project) => (
+          {rows.map((project, i) => (
             <li key={project.title} className="group">
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="font-display text-[clamp(1.1875rem,2.5vw,1.3125rem)] font-semibold leading-snug tracking-tight text-foreground">
+                <h3 className="flex items-baseline gap-3 font-display text-[clamp(1.1875rem,2.5vw,1.3125rem)] font-semibold leading-snug tracking-tight text-foreground">
+                  <span
+                    aria-hidden
+                    className="shrink-0 font-mono text-[13px] font-medium tabular-nums text-muted-foreground/60 transition-colors duration-200 group-hover:text-accent-solid motion-reduce:transition-none"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <a
                     href={project.href}
                     target="_blank"
@@ -78,26 +74,11 @@ export default function ProjectsSection() {
                 </span>
               </div>
 
-              <p className="mt-1.5 max-w-xl text-base leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 line-clamp-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
                 {project.description}
               </p>
 
-              <ul className="mt-3.5 max-w-xl space-y-3">
-                {project.highlights.map((h) => (
-                  <li
-                    key={h}
-                    className="flex gap-2.5 text-base leading-[1.6] text-muted-foreground"
-                  >
-                    <span
-                      className="mt-[10px] size-1 shrink-0 rounded-full bg-muted-foreground/50"
-                      aria-hidden
-                    />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <p className="mt-4 text-sm font-medium tracking-wide text-muted-foreground sm:text-[15px]">
+              <p className="mt-3 text-sm font-medium tracking-wide text-muted-foreground">
                 {project.technologies.join(" · ")}
               </p>
 
@@ -121,8 +102,8 @@ export default function ProjectsSection() {
                       rel="noopener noreferrer"
                       className={githubLinkClass}
                     >
+                      <Github className="size-4" aria-hidden />
                       GitHub
-                      <ArrowUpRight className="size-3.5" aria-hidden />
                     </a>
                   )}
                 </p>

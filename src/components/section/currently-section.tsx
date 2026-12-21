@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Github } from "lucide-react";
 import { DATA } from "@/data/resume";
 import SectionHeading from "@/components/section-heading";
 import Reveal from "@/components/reveal";
@@ -29,7 +29,7 @@ function CurrentlyEntry({ entry }: { entry: Entry }) {
               aria-expanded={open}
               aria-controls={panelId}
               aria-label={`${open ? "Hide" : "Show"} ${entry.title} details`}
-              className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground opacity-0 transition-all hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-hover:opacity-100 motion-reduce:transition-none max-sm:opacity-70"
+              className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground opacity-0 transition-all hover:bg-accent hover:text-foreground active:scale-90 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-hover:opacity-100 motion-reduce:transition-none max-sm:opacity-70"
             >
               <ChevronDown
                 className={cn(
@@ -94,8 +94,8 @@ function CurrentlyEntry({ entry }: { entry: Entry }) {
                   rel="noopener noreferrer"
                   className="link-underline inline-flex items-center gap-1 font-medium text-muted-foreground transition-colors hover:text-accent-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
+                  <Github className="size-4" aria-hidden />
                   GitHub
-                  <ArrowUpRight className="size-3.5" aria-hidden />
                 </a>
               </p>
             </div>

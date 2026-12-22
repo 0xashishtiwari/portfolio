@@ -29,7 +29,7 @@ const SECTIONS: Item[] = [
   { label: "Stack", href: "/#stack", group: "Navigate" },
   { label: "About", href: "/#about", group: "Navigate" },
   { label: "Writing", href: "/#writing", group: "Navigate" },
-  { label: "Blog — all posts", href: "/blog", group: "Navigate" },
+  { label: "Blog: all posts", href: "/blog", group: "Navigate" },
   { label: "Activity", href: "/#coding", group: "Navigate" },
   { label: "Bookshelf", href: "/#bookshelf", group: "Navigate" },
 ];
@@ -65,6 +65,7 @@ export default function CommandPalette({ posts }: { posts: PalettePost[] }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   const items = useMemo<Item[]>(() => {
     const postItems: Item[] = posts.map((post) => ({
@@ -122,6 +123,14 @@ export default function CommandPalette({ posts }: { posts: PalettePost[] }) {
     return () => cancelAnimationFrame(raf);
   }, [open]);
 
+  // Keep the keyboard-active row visible inside the list viewport.
+  useEffect(() => {
+    if (!open) return;
+    listRef.current
+      ?.querySelector('[data-active="true"]')
+      ?.scrollIntoView({ block: "nearest" });
+  }, [active, open]);
+
   const onInputKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
@@ -160,7 +169,8 @@ export default function CommandPalette({ posts }: { posts: PalettePost[] }) {
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
-          className="top-[16%] max-w-[480px] translate-y-0 gap-0 overflow-hidden rounded-2xl border-border bg-background p-0 shadow-2xl"
+          showClose={false}
+          className="top-[16%] w-[calc(100%-2rem)] max-w-[480px] translate-y-0 gap-0 overflow-hidden rounded-2xl border-border bg-background p-0 shadow-2xl sm:w-full"
           aria-describedby={undefined}
         >
           <DialogTitle className="sr-only">Search</DialogTitle>
@@ -179,12 +189,20 @@ export default function CommandPalette({ posts }: { posts: PalettePost[] }) {
               aria-label="Search"
               className="h-12 w-full bg-transparent text-[15px] text-foreground outline-none placeholder:text-muted-foreground"
             />
-            <kbd className="shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close search"
+              className="shrink-0 cursor-pointer rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
               ESC
-            </kbd>
+            </button>
           </div>
 
-          <div className="max-h-[340px] overflow-y-auto p-2">
+          <div
+            ref={listRef}
+            className="max-h-[min(380px,calc(100dvh-190px))] overflow-y-auto p-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
             {filtered.length === 0 ? (
               <p className="px-3 py-8 text-center text-sm text-muted-foreground">
                 No results for “{query}”
@@ -202,7 +220,7 @@ export default function CommandPalette({ posts }: { posts: PalettePost[] }) {
                       const isActive = idx === active;
                       const external = item.external;
                       const className = cn(
-                        "flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors",
+                        "flex min-h-9 cursor-pointer items-center gap-2 rounded-lg px-3 py-[7px] text-sm transition-colors",
                         isActive
                           ? "bg-muted text-foreground"
                           : "text-muted-foreground"
@@ -242,6 +260,7 @@ export default function CommandPalette({ posts }: { posts: PalettePost[] }) {
                                 : {})}
                               onClick={() => setOpen(false)}
                               onMouseEnter={() => setActive(idx)}
+                              data-active={isActive || undefined}
                               className={className}
                             >
                               {inner}
@@ -251,6 +270,7 @@ export default function CommandPalette({ posts }: { posts: PalettePost[] }) {
                               href={item.href}
                               onClick={() => setOpen(false)}
                               onMouseEnter={() => setActive(idx)}
+                              data-active={isActive || undefined}
                               className={className}
                             >
                               {inner}
@@ -266,14 +286,14 @@ export default function CommandPalette({ posts }: { posts: PalettePost[] }) {
           </div>
 
           <div className="flex items-center gap-4 border-t border-border bg-muted/40 px-4 py-2 text-[11px] text-muted-foreground">
-            <span>
-              <kbd className="font-mono">↑↓</kbd> navigate
+            <span className="inline-flex items-center gap-1.5">
+              <kbd className="rounded border border-border bg-background px-1 py-px font-mono text-[10px]">↑↓</kbd> navigate
             </span>
-            <span>
-              <kbd className="font-mono">↵</kbd> open
+            <span className="inline-flex items-center gap-1.5">
+              <kbd className="rounded border border-border bg-background px-1 py-px font-mono text-[10px]">↵</kbd> open
             </span>
-            <span>
-              <kbd className="font-mono">esc</kbd> close
+            <span className="inline-flex items-center gap-1.5">
+              <kbd className="rounded border border-border bg-background px-1 py-px font-mono text-[10px]">esc</kbd> close
             </span>
           </div>
         </DialogContent>

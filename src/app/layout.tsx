@@ -15,7 +15,7 @@ import {
 import { allPosts } from "content-collections";
 import "./globals.css";
 
-// Body — DM Sans: warm, humanist, editorial at text sizes
+// Body (DM Sans): warm, humanist, editorial at text sizes
 const dmSans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
@@ -23,7 +23,7 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-// Serif — hero name, torn-paper year labels, handwritten margin notes
+// Serif: hero name, torn-paper year labels, handwritten margin notes
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   variable: "--font-instrument",
@@ -32,14 +32,14 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-// Clean grotesque — hero location / headline / description
+// Clean grotesque: hero location / headline / description
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter-src",
   display: "swap",
 });
 
-// Mono — dates, locations, meta chips
+// Mono: dates, locations, meta chips
 const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetmono",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
 
   title: {
-    default: `${DATA.name} — ${DATA.role}`,
+    default: `${DATA.name} | ${DATA.role}`,
     template: `%s | ${DATA.name}`,
   },
 
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: `${DATA.name} — ${DATA.role}`,
+    title: `${DATA.name} | ${DATA.role}`,
     description: DATA.description,
     url: DATA.url,
     siteName: DATA.name,
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
   },
 
   twitter: {
-    title: `${DATA.name} — ${DATA.role}`,
+    title: `${DATA.name} | ${DATA.role}`,
     description: DATA.description,
     card: "summary_large_image",
   },

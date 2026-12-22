@@ -58,7 +58,7 @@
 }
 
 /* =========================================================
-   LIGHT THEME — restrained neutral (zinc), ink on white
+   LIGHT THEME: restrained neutral (zinc), ink on white
    ========================================================= */
 
 :root {
@@ -109,7 +109,7 @@
   --sidebar-border: #e7e4dd;
   --sidebar-ring: #4f3ed1;
 
-  /* Contribution graph (Coding section) — warm gray to violet scale */
+  /* Contribution graph (Coding section): warm gray to violet scale */
   --contrib-0: #edebe5;
   --contrib-1: #c9bcf8;
   --contrib-2: #9a86f2;
@@ -118,7 +118,7 @@
 }
 
 .dark {
-  /* Neutral charcoal paper — frame sits on a near-black outer ground. */
+  /* Neutral charcoal paper: frame sits on a near-black outer ground. */
   --outer: #101010;
   --background: #171717;
   --foreground: #f2f0eb;
@@ -170,7 +170,7 @@
 }
 
 /* =========================================================
-   BASE — spacious, not congested
+   BASE: spacious, not congested
    ========================================================= */
 
 @layer base {
@@ -235,7 +235,7 @@
     .hero-wave:hover { animation: none; }
   }
 
-  /* 3D book cover swing — instant under reduced motion */
+  /* 3D book cover swing: instant under reduced motion */
   @media (prefers-reduced-motion: reduce) {
     .book-cover, .book-3d { transition: none !important; }
   }
@@ -246,7 +246,7 @@
     }
   }
 
-  /* Stretch control — prevent congested tracking */
+  /* Stretch control: prevent congested tracking */
   p {
     text-wrap: pretty;
     line-height: 1.75;
@@ -260,7 +260,7 @@
     font-weight: 600;
   }
 
-  /* Animated underline for text links — sweeps in on hover/focus */
+  /* Animated underline for text links: sweeps in on hover/focus */
   .link-underline {
     position: relative;
     text-decoration: none;
@@ -379,7 +379,7 @@
   }
 
   /* =======================================================
-     PROSE — breathing room, minimal but airy
+     PROSE: breathing room, minimal but airy
      ======================================================= */
 
   .prose {

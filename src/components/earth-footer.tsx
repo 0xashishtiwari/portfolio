@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Sparkles } from "lucide-react";
+import { FileText, Sparkles } from "lucide-react";
 import { DATA } from "@/data/resume";
 import { LAND_ROWS } from "./world-land";
 
@@ -81,12 +81,70 @@ type GlobeCell = {
   threshold: number;
 };
 
+let tudumCtx: AudioContext | null = null;
+
+/** Synthesised "tudum": two low thumps (tu, then a deeper dum) with a
+ *  short noise impact on each. Created lazily on the click itself, which
+ *  satisfies autoplay policies; failures just leave the wobble silent. */
+function playTudum() {
+  try {
+    tudumCtx ??= new AudioContext();
+    const ctx = tudumCtx;
+    if (ctx.state === "suspended") void ctx.resume();
+
+    const master = ctx.createGain();
+    master.gain.value = 0.9;
+    const comp = ctx.createDynamicsCompressor();
+    master.connect(comp);
+    comp.connect(ctx.destination);
+
+    const thump = (start: number, from: number, to: number, peak: number, dur: number) => {
+      const osc = ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(from, start);
+      osc.frequency.exponentialRampToValueAtTime(to, start + dur);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(peak, start + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+      osc.connect(gain);
+      gain.connect(master);
+      osc.start(start);
+      osc.stop(start + dur + 0.05);
+
+      const len = Math.floor(ctx.sampleRate * 0.07);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = (hash2(i, 1234) * 2 - 1) * (1 - i / len);
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const lp = ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = 420;
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.value = peak * 0.35;
+      src.connect(lp);
+      lp.connect(noiseGain);
+      noiseGain.connect(master);
+      src.start(start);
+    };
+
+    const now = ctx.currentTime;
+    thump(now, 130, 42, 0.9, 0.45);
+    thump(now + 0.18, 98, 30, 1.0, 0.65);
+  } catch {
+    /* audio unavailable: the wobble still plays */
+  }
+}
+
 /**
  * Rotating pixel earth: orthographic projection of the land mask onto a
- * disc dome — continents drift as the globe spins — with a detailed
+ * disc dome, with continents drifting as the globe spins and a detailed
  * satellite gliding above the limb (blinking beacon, no trail).
- * Click the earth
- * for a decaying wobble. Static frame under prefers-reduced-motion.
+ * Click the earth for a decaying wobble and a tudum.
+ * Static frame under prefers-reduced-motion.
  */
 function EarthCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -185,7 +243,7 @@ function EarthCanvas() {
     const drawSatellite = (t: number) => {
       const { cx, cy, R } = geom;
       const ink = isDark ? "#cfe2f5" : "#1a3350";
-      // Satellite glides side-to-side on an arc staying ABOVE the limb —
+      // Satellite glides side-to-side on an arc staying ABOVE the limb,
       // always fully visible, never occluded behind or dissolving into
       // the earth. No orbit dots, no trail.
       const sweep = reduced ? 0.55 : Math.sin(t * 0.14) * 0.78;
@@ -370,6 +428,7 @@ function EarthCanvas() {
       title="Click to shake the earth"
       onClick={() => {
         wobbleRef.current = performance.now();
+        playTudum();
       }}
       className="relative h-[300px] w-full cursor-pointer overflow-hidden sm:h-[360px]"
       style={{
@@ -403,7 +462,7 @@ function VisitorPill() {
 
   return (
     <span className="font-inter inline-flex items-center rounded-full border border-border bg-muted/40 px-3.5 py-1.5 text-[12px] text-muted-foreground">
-      Hi, you are <span className="mx-1 font-semibold text-foreground">#{count ?? "—"}</span> visitor.
+      Hi, you are <span className="mx-1 font-semibold text-foreground">#{count ?? "..."}</span> visitor.
     </span>
   );
 }
@@ -464,6 +523,16 @@ export default function EarthFooter() {
                 <XIcon className="size-[14px]" aria-hidden />
               </a>
             </span>
+
+            <a
+              href={DATA.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-inter inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3.5 py-1.5 text-[12.5px] font-medium text-foreground/85 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+            >
+              <FileText className="size-[15px]" aria-hidden />
+              Resume
+            </a>
 
             <span className="font-inter inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3.5 py-1.5 text-[12.5px] font-medium text-foreground/85">
               <Sparkles className="size-[15px] text-indigo-500" aria-hidden />

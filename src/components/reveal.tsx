@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 /**
  * Single, restrained scroll-reveal used across the homepage.
- * Fades content up with a slight blur that resolves as it enters —
+ * Fades content up with a slight blur that resolves as it enters,
  * once only. Collapses to a plain opacity change for reduced-motion users.
  */
 export default function Reveal({

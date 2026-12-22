@@ -128,8 +128,8 @@ export default function Page() {
               that solves real problems.
             </p>
             <p className="font-inter mt-2 text-[15px] leading-[1.55] text-muted-foreground">
-              CS undergrad, backend tinkerer. I like the unglamorous parts —
-              APIs, databases, queues — and I learn by shipping things like a
+              CS undergrad, backend tinkerer. I like the unglamorous parts:
+              APIs, databases, queues. And I learn by shipping things like a
               browser-based Docker IDE and an AI meme engine, then fixing
               whatever breaks along the way.
             </p>
@@ -258,7 +258,7 @@ export default function Page() {
           <SectionHeading title="Hello there !" id="about-heading" />
           <ul className="max-w-[640px] list-disc space-y-2.5 px-6 py-4 pl-11 text-sm leading-relaxed text-muted-foreground">
             <li>
-              I&apos;m Ashish — a CS undergraduate at OIST Bhopal who likes
+              I&apos;m Ashish, a CS undergraduate at OIST Bhopal who likes
               taking products from a rough idea to the APIs, data models, and
               interfaces people actually touch.
             </li>
@@ -268,8 +268,8 @@ export default function Page() {
               system makes sense.
             </li>
             <li>
-              Lately I&apos;ve been deep in AI-powered apps — multi-provider
-              LLM pipelines and agent workflows — using AI where it adds real
+              Lately I&apos;ve been deep in AI-powered apps: multi-provider
+              LLM pipelines and agent workflows, using AI where it adds real
               value instead of forcing it everywhere.
             </li>
             <li>

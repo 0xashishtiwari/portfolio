@@ -87,7 +87,7 @@ export default function CurrentlySection() {
 
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
             Outside of these, I&apos;m exploring distributed workflows and
-            agent-based systems — mostly by building small things and breaking
+            agent-based systems, mostly by building small things and breaking
             them.
           </p>
         </div>

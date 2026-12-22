@@ -18,7 +18,7 @@ export function ModeToggle({ className }: { className?: string }) {
         className
       )}
     >
-      {/* CSS-driven swap via the .dark class — no hydration flash, no mounted state */}
+      {/* CSS-driven swap via the .dark class: no hydration flash, no mounted state */}
       <Sun
         className="size-[18px] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0 motion-reduce:transition-none"
         aria-hidden

@@ -96,7 +96,7 @@ function getCurrentTheme(): "github-light-default" | "github-dark-default" {
 
 /*
  * Fences tagged as plain text (e.g. ```text) usually hold terminal
- * output or other normal text — not source code. They render as a
+ * output or other normal text, not source code. They render as a
  * plain output block instead of the full code editor chrome.
  */
 const PLAIN_TEXT_LANGUAGES = new Set([

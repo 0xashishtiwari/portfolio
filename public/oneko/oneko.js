@@ -23,6 +23,13 @@
   let idleAnimationFrame = 0;
 
   const nekoSpeed = 10;
+
+  // Local patch for this site: walk along the bottom edge of the viewport
+  // instead of chasing the cursor over page content, where the cat used
+  // to sit down inside cards (contribution graph, screenshots).
+  function floorY() {
+    return window.innerHeight - 18;
+  }
   const spriteSets = {
     idle: [[-3, -3]],
     alert: [[-7, -3]],
@@ -115,6 +122,8 @@
       }
     }
   
+    nekoPosY = floorY();
+
     nekoEl.id = "oneko";
     nekoEl.ariaHidden = true;
     nekoEl.style.width = "32px";
@@ -231,7 +240,7 @@
   function frame() {
     frameCount += 1;
     const diffX = nekoPosX - mousePosX;
-    const diffY = nekoPosY - mousePosY;
+    const diffY = nekoPosY - floorY();
     const distance = Math.sqrt(diffX ** 2 + diffY ** 2);
 
     if (distance < nekoSpeed || distance < 48) {
@@ -261,7 +270,7 @@
     nekoPosY -= (diffY / distance) * nekoSpeed;
 
     nekoPosX = Math.min(Math.max(16, nekoPosX), window.innerWidth - 16);
-    nekoPosY = Math.min(Math.max(16, nekoPosY), window.innerHeight - 16);
+    nekoPosY = floorY();
 
     nekoEl.style.left = `${nekoPosX - 16}px`;
     nekoEl.style.top = `${nekoPosY - 16}px`;

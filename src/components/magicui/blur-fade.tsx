@@ -37,7 +37,7 @@ const BlurFade = ({
   });
   const isInView = !inView || inViewResult;
 
-  // Respect reduced motion — no translate/blur, only opacity
+  // Respect reduced motion: no translate/blur, only opacity
   const defaultVariants: Variants = shouldReduceMotion
     ? {
         hidden: { opacity: 0 },

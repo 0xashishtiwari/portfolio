@@ -10,7 +10,7 @@ export const DATA = {
   description:
     "Full Stack Developer building backend systems, developer tools, and AI-powered products.",
   heroLine:
-    "I enjoy turning complex engineering problems into practical software — from distributed workflows and containerized environments to AI-powered applications.",
+    "I enjoy turning complex engineering problems into practical software, from distributed workflows and containerized environments to AI-powered applications.",
   summary:
     "I am a Computer Science and Engineering undergraduate interested in full-stack development, backend engineering, distributed systems, and AI-powered applications.",
   about:
@@ -149,11 +149,11 @@ export const DATA = {
 
   achievements: [
     {
-      title: "AWS Academy Graduate — Cloud Foundations",
+      title: "AWS Academy Graduate: Cloud Foundations",
       detail: "Completed AWS Academy Cloud Foundations curriculum.",
     },
     {
-      title: "Hackathon — JEC Kukas, Jaipur",
+      title: "Hackathon at JEC Kukas, Jaipur",
       detail:
         "Contributed to Local Eye, with AI-based image verification and cloud storage integration.",
     },

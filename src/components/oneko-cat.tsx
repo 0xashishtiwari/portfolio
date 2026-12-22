@@ -49,7 +49,7 @@ export function toggleCat() {
   try {
     window.localStorage.setItem(STORAGE_KEY, enabledCache ? "1" : "0");
   } catch {
-    /* storage unavailable — keep in-memory state only */
+    /* storage unavailable: keep in-memory state only */
   }
   emit();
 }
@@ -79,8 +79,10 @@ export function CatToggle() {
 /* ------------------------------------------------------------------ */
 /* Original Oneko.js loader                                            */
 /*                                                                     */
-/* Loads the unmodified upstream script from /oneko/oneko.js (pinned   */
-/* copy in public/oneko/, commit d41f4e5) exactly once per enable. The  */
+/* Loads the upstream script from /oneko/oneko.js (pinned copy in      */
+/* public/oneko/, commit d41f4e5, with one local patch: the cat walks  */
+/* the bottom viewport edge instead of sitting over page content)      */
+/* exactly once per enable. The                                        */
 /* sprite GIF itself is recolored ginger (same frames/transparency)    */
 /* so the cat reads as a warm orange cat instead of blank white.       */
 /* The script is a classic script, so document.currentScript is the   */

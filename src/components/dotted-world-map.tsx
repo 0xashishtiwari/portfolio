@@ -11,7 +11,7 @@ const BAYER_4 = [
   [15, 7, 13, 5],
 ];
 
-/** Deterministic per-cell hash — no Math.random anywhere. */
+/** Deterministic per-cell hash: no Math.random anywhere. */
 function cellHash(col: number, row: number) {
   let h = (col * 374761393 + row * 668265263) | 0;
   h = Math.imul(h ^ (h >>> 13), 1274126177);
@@ -64,7 +64,7 @@ type Cell = {
 /**
  * Bayer ordered-dither world map with small square pixels.
  * Pixel positions are fixed on a regular grid (land mask + Bayer density);
- * only each square's size/brightness fluctuates — a slow horizontal ripple
+ * only each square's size/brightness fluctuates: a slow horizontal ripple
  * plus rare per-cell flicker pulses. Static single frame under
  * prefers-reduced-motion; rendering pauses while off-screen.
  */

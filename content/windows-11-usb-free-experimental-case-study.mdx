@@ -11,7 +11,7 @@ image: "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=800&h=192
 
 ## Abstract
 
-What started as a practical problem—installing Windows 11 without having a USB drive available—turned into a useful systems experiment.
+What started as a practical problem, installing Windows 11 without having a USB drive available, turned into a useful systems experiment.
 
 I had an Acer Aspire A515-56 with two internal drives: a Kingston NVMe SSD that I wanted to use for a fresh Windows 11 installation, and a Toshiba 1 TB HDD containing my existing data. Instead of creating external installation media, I explored whether the existing Windows environment on the machine could be used to deploy a completely fresh Windows 11 image directly to the NVMe SSD.
 
@@ -41,7 +41,7 @@ That raised a simple question:
 
 > **Can I use the computer's existing storage and Windows environment to perform a completely fresh Windows 11 installation without using a USB drive?**
 
-The answer turned out to be yes—but not without solving an unexpected storage-driver problem.
+The answer turned out to be yes, but not without solving an unexpected storage-driver problem.
 
 ---
 
@@ -401,7 +401,7 @@ iaStorVD
 
 This indicated that the driver was configured as a boot-start driver.
 
-That was important because the storage driver had to be available during the early boot process—not merely installed after Windows had already started.
+That was important because the storage driver had to be available during the early boot process, not merely installed after Windows had already started.
 
 ---
 
@@ -478,7 +478,7 @@ Once I was completely satisfied that the Kingston NVMe Windows installation was 
 Before cleanup, the HDD looked roughly like:
 
 ```text
-Disk 0 — Toshiba 1 TB
+Disk 0: Toshiba 1 TB
 
 D: HDD
 ~828 GB
@@ -497,7 +497,7 @@ The original HDD data partition was then extended to use the reclaimed space.
 The final HDD layout became:
 
 ```text
-Disk 0 — Toshiba 1 TB
+Disk 0: Toshiba 1 TB
 
 D: HDD
 ~1 TB
@@ -839,7 +839,7 @@ This experiment started with a simple limitation: I did not have a USB drive ava
 
 Instead of stopping there, I tried to use the resources already inside the computer.
 
-The approach worked—but only after solving an important storage-driver problem.
+The approach worked, but only after solving an important storage-driver problem.
 
 The Windows 11 image could be deployed directly to the NVMe SSD with DISM, and the UEFI bootloader could be created with BCDBoot. The first boot nevertheless failed because the new Windows environment could not properly access the NVMe through the system's Intel VMD storage controller.
 

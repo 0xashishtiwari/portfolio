@@ -9,7 +9,10 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-display: var(--font-display);
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-instrument);
+  --font-mono: var(--font-jetmono);
+  --color-outer: var(--outer);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -61,34 +64,35 @@
 :root {
   --radius: 0.375rem;
 
-  /* Richer warm sand paper, warm ink near-black, saturated violet accent.
-     The deeper sand makes white cards and violet pop across the page. */
-  --background: #f4efe4;
-  --foreground: #191612;
+  /* Framed-paper layout: warm off-white outside the frame,
+     pure paper inside it, ink near-black, violet kept as a small accent. */
+  --outer: #efede8;
+  --background: #ffffff;
+  --foreground: #1a1815;
 
   --card: #ffffff;
-  --card-foreground: #191612;
+  --card-foreground: #1a1815;
 
   --popover: #ffffff;
-  --popover-foreground: #191612;
+  --popover-foreground: #1a1815;
 
-  --primary: #191612;
-  --primary-foreground: #f4efe4;
+  --primary: #1a1815;
+  --primary-foreground: #ffffff;
 
-  --secondary: #ece3d0;
-  --secondary-foreground: #191612;
+  --secondary: #f3f1ec;
+  --secondary-foreground: #1a1815;
 
-  --muted: #ece3d0;
-  --muted-foreground: #655f52;
+  --muted: #f4f3f0;
+  --muted-foreground: #716c64;
 
-  --accent: #ece3d0;
-  --accent-foreground: #191612;
+  --accent: #f4f3f0;
+  --accent-foreground: #1a1815;
   --accent-solid: #4f3ed1;
 
   --destructive: #dc2626;
 
-  --border: #d9cdb2;
-  --input: #d9cdb2;
+  --border: #e7e4dd;
+  --input: #e7e4dd;
   --ring: #4f3ed1;
 
   --chart-1: #1b1a18;
@@ -97,16 +101,16 @@
   --chart-4: #d6d2cb;
   --chart-5: #f2f0ec;
 
-  --sidebar: #f4efe4;
-  --sidebar-foreground: #191612;
-  --sidebar-primary: #191612;
-  --sidebar-primary-foreground: #f4efe4;
-  --sidebar-accent: #ece3d0;
-  --sidebar-border: #d9cdb2;
+  --sidebar: #efede8;
+  --sidebar-foreground: #1a1815;
+  --sidebar-primary: #1a1815;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f3f1ec;
+  --sidebar-border: #e7e4dd;
   --sidebar-ring: #4f3ed1;
 
   /* Contribution graph (Coding section) — warm gray to violet scale */
-  --contrib-0: #e9e2cf;
+  --contrib-0: #edebe5;
   --contrib-1: #c9bcf8;
   --contrib-2: #9a86f2;
   --contrib-3: #6f56e8;
@@ -114,35 +118,35 @@
 }
 
 .dark {
-  /* Deep violet-charcoal — same warm family, just at night.
-     Surfaces step up in lightness so cards read against the bg. */
-  --background: #100f16;
-  --foreground: #f0ede6;
+  /* Neutral charcoal paper — frame sits on a near-black outer ground. */
+  --outer: #101010;
+  --background: #171717;
+  --foreground: #f2f0eb;
 
-  --card: #1b1924;
-  --card-foreground: #f0ede6;
+  --card: #1e1e1e;
+  --card-foreground: #f2f0eb;
 
-  --popover: #1b1924;
-  --popover-foreground: #f0ede6;
+  --popover: #1e1e1e;
+  --popover-foreground: #f2f0eb;
 
-  --primary: #f0ede6;
-  --primary-foreground: #100f16;
+  --primary: #f2f0eb;
+  --primary-foreground: #171717;
 
-  --secondary: #23202d;
-  --secondary-foreground: #f0ede6;
+  --secondary: #262626;
+  --secondary-foreground: #f2f0eb;
 
-  --muted: #23202d;
-  --muted-foreground: #ada49a;
+  --muted: #262626;
+  --muted-foreground: #a8a29e;
 
-  --accent: #23202d;
-  --accent-foreground: #f0ede6;
-  --accent-solid: #c0b2ff;
+  --accent: #262626;
+  --accent-foreground: #f2f0eb;
+  --accent-solid: #b7a6ff;
 
   --destructive: #f87171;
 
-  --border: #353140;
-  --input: #353140;
-  --ring: #c0b2ff;
+  --border: #2e2e2e;
+  --input: #2e2e2e;
+  --ring: #b7a6ff;
 
   --chart-1: #eceae6;
   --chart-2: #a39e97;
@@ -150,15 +154,15 @@
   --chart-4: #44423e;
   --chart-5: #232220;
 
-  --sidebar: #100f16;
-  --sidebar-foreground: #f0ede6;
-  --sidebar-primary: #f0ede6;
-  --sidebar-primary-foreground: #100f16;
-  --sidebar-accent: #23202d;
-  --sidebar-border: #353140;
-  --sidebar-ring: #c0b2ff;
+  --sidebar: #101010;
+  --sidebar-foreground: #f2f0eb;
+  --sidebar-primary: #f2f0eb;
+  --sidebar-primary-foreground: #171717;
+  --sidebar-accent: #262626;
+  --sidebar-border: #2e2e2e;
+  --sidebar-ring: #b7a6ff;
 
-  --contrib-0: #211e2c;
+  --contrib-0: #262626;
   --contrib-1: #3c3177;
   --contrib-2: #553fd4;
   --contrib-3: #a08bff;
@@ -187,7 +191,7 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-outer text-foreground;
     min-height: 100vh;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -197,18 +201,43 @@
     line-height: 1.7;
     font-weight: 400;
     transition: background-color 0.25s ease, color 0.25s ease;
-    /* Ambient glow — violet top-right, warm gold top-left. Fixed to the
-       viewport so the atmosphere stays present while scrolling. */
-    background-image:
-      radial-gradient(640px 420px at 88% -5%, color-mix(in srgb, var(--accent-solid) 16%, transparent), transparent 70%),
-      radial-gradient(520px 380px at -8% 8%, rgba(217, 156, 43, 0.13), transparent 70%);
-    background-attachment: fixed;
   }
 
-  .dark body {
-    background-image:
-      radial-gradient(640px 420px at 88% -5%, color-mix(in srgb, var(--accent-solid) 24%, transparent), transparent 70%),
-      radial-gradient(520px 380px at -8% 8%, rgba(217, 156, 43, 0.15), transparent 70%);
+  /* Dotted gutters flanking the frame on wide screens */
+  .gutter-dots {
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--muted-foreground) 38%, transparent) 1px, transparent 1.4px);
+    background-size: 14px 14px;
+  }
+
+  /* Torn-paper label (year groups, stamps) */
+  .torn-paper {
+    clip-path: polygon(1% 4%, 14% 0%, 27% 3%, 41% 0%, 56% 2%, 71% 0%, 85% 3%, 99% 1%, 100% 16%, 98% 34%, 100% 52%, 99% 70%, 100% 86%, 98% 99%, 83% 97%, 68% 100%, 52% 98%, 38% 100%, 22% 97%, 8% 100%, 0% 97%, 1% 81%, 0% 63%, 1.5% 45%, 0% 28%, 1% 13%);
+  }
+
+  /* Clean grotesque for the hero text */
+  .font-inter {
+    font-family: var(--font-inter-src), var(--font-sans);
+  }
+
+  /* Hand wave in the hero name */
+  @keyframes hero-wave {
+    0%, 100% { rotate: 0deg; }
+    20% { rotate: 18deg; }
+    40% { rotate: -6deg; }
+    60% { rotate: 14deg; }
+    80% { rotate: -4deg; }
+  }
+  .hero-wave:hover {
+    animation: hero-wave 0.9s ease-in-out;
+    transform-origin: 70% 80%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-wave:hover { animation: none; }
+  }
+
+  /* 3D book cover swing — instant under reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .book-cover, .book-3d { transition: none !important; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -303,7 +332,7 @@
   }
 
   .soft-card {
-    @apply rounded-2xl border border-border/60 bg-card shadow-[0_16px_40px_-24px_rgba(15,23,42,0.12)];
+    @apply rounded-xl border border-dashed border-border bg-transparent;
   }
 
   /* Contribution cells eaten by the Coding snake (coding-activity.tsx).

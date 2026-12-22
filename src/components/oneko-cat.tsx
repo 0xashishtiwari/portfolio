@@ -66,12 +66,12 @@ export function CatToggle() {
       aria-label={enabled ? "Hide cat companion" : "Show cat companion"}
       title="Cat companion"
       className={cn(
-        "inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-[color,transform] hover:text-accent-solid active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+        "inline-flex size-10 cursor-pointer items-center justify-center rounded-xl border border-black/5 bg-white/90 text-neutral-700 shadow-[0_1px_3px_rgba(0,0,0,0.08)] transition-[background-color,transform,color] hover:bg-white hover:text-foreground active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-white/10 dark:bg-neutral-800/80 dark:text-neutral-200 dark:hover:bg-neutral-700/80 dark:hover:text-white motion-reduce:transition-none",
         "[@media(pointer:coarse)]:hidden",
         "[@media(prefers-reduced-motion:reduce)]:hidden"
       )}
     >
-      <Cat className="size-4" aria-hidden />
+      <Cat className="size-[18px]" aria-hidden />
     </button>
   );
 }

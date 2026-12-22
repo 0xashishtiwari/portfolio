@@ -1,87 +1,105 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useSyncExternalStore } from "react";
 import { DATA } from "@/data/resume";
 import { ModeToggle } from "@/components/mode-toggle";
 import { CatToggle } from "@/components/oneko-cat";
-import { cn } from "@/lib/utils";
+import CommandPalette, {
+  type PalettePost,
+} from "@/components/command-palette";
 
-const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Work", href: "/#currently" },
-  { label: "Projects", href: "/#projects" },
-  { label: "Blog", href: "/blog" },
-] as const;
+/** Pixel "A" monogram, two-tone blue like a dot-matrix logo. */
+const PIXEL_A = [
+  ".###.",
+  "#...#",
+  "#...#",
+  "#####",
+  "#...#",
+  "#...#",
+  "#...#",
+];
 
-const linkClass =
-  "link-underline pb-0.5 text-[15px] font-medium transition-[color,transform] hover:text-accent-solid active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:text-base";
-
-// Scrolled state via useSyncExternalStore: passive listener, automatic
-// cleanup on unmount, and no hydration mismatch (server snapshot = false).
-function subscribeToScroll(onChange: () => void) {
-  window.addEventListener("scroll", onChange, { passive: true });
-  return () => window.removeEventListener("scroll", onChange);
-}
-
-function getScrolledSnapshot() {
-  return window.scrollY > 8;
-}
-
-function getServerSnapshot() {
-  return false;
-}
-
-export default function Navbar() {
-  const pathname = usePathname();
-  const onBlog = pathname.startsWith("/blog");
-  const scrolled = useSyncExternalStore(
-    subscribeToScroll,
-    getScrolledSnapshot,
-    getServerSnapshot
+function PixelLogo() {
+  return (
+    <svg
+      viewBox="0 0 5 7"
+      width="26"
+      height="37"
+      aria-hidden
+      shapeRendering="crispEdges"
+      className="shrink-0 transition-transform duration-200 ease-out group-hover:scale-105 motion-reduce:transition-none"
+    >
+      {PIXEL_A.flatMap((row, r) =>
+        row.split("").map((cell, c) =>
+          cell === "#" ? (
+            <rect
+              key={`${r}-${c}`}
+              x={c}
+              y={r}
+              width={1}
+              height={1}
+              fill={(r + c) % 4 === 0 ? "#16324f" : "#2f6fb4"}
+            />
+          ) : null
+        )
+      )}
+    </svg>
   );
+}
+
+/** Little branch glyph beside the logo (desktop only). */
+function BranchMark() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden
+      className="ml-2 hidden size-4 shrink-0 text-muted-foreground/70 md:block"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="3" cy="4" r="1.25" fill="currentColor" stroke="none" />
+      <path d="M7.5 4H13M3 9v3h5" />
+      <circle cx="12.5" cy="12" r="1.25" fill="#2f6fb4" stroke="none" />
+    </svg>
+  );
+}
+
+const whitePillClass =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-black/5 bg-white/90 px-3.5 text-neutral-700 shadow-[0_1px_3px_rgba(0,0,0,0.08)] transition-[background-color,transform,color] hover:bg-white hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-white/10 dark:bg-neutral-800/80 dark:text-neutral-200 dark:hover:bg-neutral-700/80 dark:hover:text-white motion-reduce:transition-none";
+
+export default function Navbar({ posts }: { posts: PalettePost[] }) {
+  const GitHubIcon = DATA.contact.social.GitHub.icon;
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 w-full transition-[background-color,border-color] duration-200 ease-out motion-reduce:transition-none",
-        scrolled
-          ? "border-b border-border/60 bg-background/70 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
-      )}
-    >
-      <div className="mx-auto flex h-16 w-full max-w-[800px] items-center justify-end px-5 sm:px-6">
-        <nav aria-label="Primary" className="flex items-center gap-4 min-[420px]:gap-6 sm:gap-7">
-          {NAV_LINKS.map((link) => {
-            const active =
-              link.href === "/blog" ? onBlog : link.href === "/" ? pathname === "/" : false;
-            return (
-              <Link
-                key={link.label}
-                href={link.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  linkClass,
-                  link.label === "Home" && "hidden min-[420px]:inline",
-                  active ? "text-accent-solid" : "text-muted-foreground"
-                )}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+    <header className="pointer-events-none sticky top-3 z-40 mx-auto -mb-14 flex h-14 w-full max-w-[760px] items-center px-3 sm:top-4">
+      <div className="pointer-events-auto flex h-14 w-full items-center justify-between gap-3 rounded-[28px] border border-white/50 bg-white/30 px-3 shadow-[0_8px_32px_-12px_rgba(22,50,79,0.35)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-neutral-900/30">
+        <Link
+          href="/"
+          aria-label="Home"
+          className="group flex items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <PixelLogo />
+          <BranchMark />
+        </Link>
+
+        <div className="flex shrink-0 items-center gap-2">
+          <CommandPalette posts={posts} />
           <a
-            href={DATA.resumeUrl}
+            href={DATA.contact.social.GitHub.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-underline hidden pb-0.5 text-[15px] font-medium text-muted-foreground transition-[color,transform] hover:text-accent-solid active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none min-[420px]:inline sm:text-base"
+            aria-label="GitHub"
+            title="GitHub"
+            className={whitePillClass}
           >
-            Resume
+            <GitHubIcon className="size-[18px]" aria-hidden />
           </a>
           <CatToggle />
-          <ModeToggle className="-ml-1 -mr-2" />
-        </nav>
+          <ModeToggle />
+        </div>
       </div>
     </header>
   );

@@ -1,13 +1,18 @@
-import Link from "next/link";
 import Navbar from "@/components/navbar";
-import FooterClock from "@/components/footer-clock";
+import EarthFooter from "@/components/earth-footer";
+import SideNav from "@/components/side-nav";
 import OnekoCat from "@/components/oneko-cat";
 import { ThemeProvider } from "@/components/theme-provider";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { DM_Sans, Manrope } from "next/font/google";
-import { ArrowUp, Mail } from "lucide-react";
+import {
+  DM_Sans,
+  Instrument_Serif,
+  Inter,
+  JetBrains_Mono,
+} from "next/font/google";
+import { allPosts } from "content-collections";
 import "./globals.css";
 
 // Body — DM Sans: warm, humanist, editorial at text sizes
@@ -18,10 +23,27 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-// Headings — Manrope (variable, so weights like 650 render exactly)
-const manrope = Manrope({
+// Serif — hero name, torn-paper year labels, handwritten margin notes
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-instrument",
+  weight: ["400"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+// Clean grotesque — hero location / headline / description
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter-src",
+  display: "swap",
+});
+
+// Mono — dates, locations, meta chips
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetmono",
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -74,132 +96,66 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const GitHubIcon = DATA.contact.social.GitHub.icon;
-  const LinkedInIcon = DATA.contact.social.LinkedIn.icon;
-  const XIcon = DATA.contact.social.X.icon;
-
-  const footerSocialClass =
-    "flex size-8 items-center justify-center rounded-full text-muted-foreground transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-accent-solid active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0";
-
-  const footerLinkClass =
-    "link-underline transition-colors hover:text-accent-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  const palettePosts = [...allPosts]
+    .sort((a, b) => (new Date(a.publishedAt) > new Date(b.publishedAt) ? -1 : 1))
+    .map((post) => ({
+      title: post.title,
+      href: `/blog/${post._meta.path.replace(/\.mdx$/, "")}`,
+    }));
 
   return (
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "relative flex min-h-screen flex-col bg-background font-sans text-foreground antialiased",
+          "relative min-h-screen bg-outer font-sans text-foreground antialiased",
           dmSans.variable,
-          manrope.variable
+          inter.variable,
+          instrumentSerif.variable,
+          jetBrainsMono.variable
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <Navbar />
+          <Navbar posts={palettePosts} />
+          <SideNav />
           <OnekoCat />
 
-          <div id="top" className="mx-auto w-full max-w-[800px] flex-1 px-5 sm:px-6">
-            {children}
-          </div>
-
-          <footer className="border-t border-border">
-            <div className="mx-auto w-full max-w-[800px] px-5 pt-8 pb-10 sm:px-6">
-              <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <p className="font-display text-[17px] font-semibold tracking-tight text-foreground">
-                    {DATA.name}
-                  </p>
-                  <p className="mt-1 max-w-[280px] text-sm leading-relaxed text-muted-foreground">
-                    {DATA.role} · {DATA.location}
-                  </p>
-                  <div className="mt-4 flex items-center gap-1">
-                    <a
-                      href={DATA.contact.social.GitHub.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="GitHub"
-                      title="GitHub"
-                      className={footerSocialClass}
-                    >
-                      <GitHubIcon className="size-[18px]" aria-hidden />
-                    </a>
-                    <a
-                      href={DATA.contact.social.LinkedIn.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="LinkedIn"
-                      title="LinkedIn"
-                      className={footerSocialClass}
-                    >
-                      <LinkedInIcon className="size-[18px]" aria-hidden />
-                    </a>
-                    <a
-                      href={DATA.contact.social.X.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="X"
-                      title="X"
-                      className={footerSocialClass}
-                    >
-                      <XIcon className="size-4" aria-hidden />
-                    </a>
-                    <a
-                      href={`mailto:${DATA.contact.email}`}
-                      aria-label={`Email ${DATA.contact.email}`}
-                      title="Email"
-                      className={footerSocialClass}
-                    >
-                      <Mail className="size-[18px]" aria-hidden />
-                    </a>
-                  </div>
-                </div>
-
-                <nav
-                  aria-label="Footer"
-                  className="flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-medium text-muted-foreground sm:pt-1"
-                >
-                  <Link href="/#projects" className={footerLinkClass}>
-                    Projects
-                  </Link>
-                  <Link href="/#about" className={footerLinkClass}>
-                    About
-                  </Link>
-                  <Link href="/blog" className={footerLinkClass}>
-                    Blog
-                  </Link>
-                  <a
-                    href={DATA.resumeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={footerLinkClass}
-                  >
-                    Resume
-                  </a>
-                </nav>
+          {/* Dotted gutters flanking the frame on wide screens */}
+          <div
+            aria-hidden
+            className="pointer-events-none fixed inset-0 z-0 hidden select-none overflow-hidden xl:block"
+          >
+            <div className="relative mx-auto h-full w-full max-w-[760px]">
+              <div className="absolute inset-y-0 right-full w-48 [mask-image:linear-gradient(to_bottom,transparent,black_6rem,black_calc(100%_-_6rem),transparent)]">
+                <div className="gutter-dots absolute inset-0 [mask-image:linear-gradient(to_left,black,transparent_78%)]" />
               </div>
-
-              <div className="mt-7 flex flex-col gap-3 border-t border-border/70 pt-5 text-sm text-muted-foreground min-[520px]:flex-row min-[520px]:items-center min-[520px]:justify-between">
-                <p>© {new Date().getFullYear()} Ashish Kumar Tiwari</p>
-                <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <span>Designed &amp; built with curiosity ♡</span>
-                  <span aria-hidden>·</span>
-                  <span>
-                    Bhopal, India · <FooterClock />
-                  </span>
-                  <span aria-hidden>·</span>
-                  <a
-                    href="#top"
-                    className="link-underline group inline-flex items-center gap-1 font-medium transition-colors hover:text-accent-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    Back to top
-                    <ArrowUp
-                      className="size-3.5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
-                      aria-hidden
-                    />
-                  </a>
-                </p>
+              <div className="absolute inset-y-0 left-full w-48 [mask-image:linear-gradient(to_bottom,transparent,black_6rem,black_calc(100%_-_6rem),transparent)]">
+                <div className="gutter-dots absolute inset-0 [mask-image:linear-gradient(to_right,black,transparent_78%)]" />
               </div>
             </div>
-          </footer>
+          </div>
+
+          <div className="relative z-10 mx-auto w-full max-w-[760px]">
+            <div className="border-x border-border bg-muted/40">
+              <div
+                id="top"
+                className="relative flex min-h-dvh flex-col border-x border-border bg-background"
+              >
+                {children}
+
+                <EarthFooter />
+              </div>
+            </div>
+          </div>
+
+          {/* Sticky bottom fade: scrolling content dissolves into the
+              background instead of hitting a hard viewport edge.
+              Above page content (z-30), below header (z-40) and overlays. */}
+          <div
+            aria-hidden
+            className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center"
+          >
+            <div className="h-20 w-full max-w-[760px] bg-gradient-to-t from-background via-background/60 to-transparent sm:h-28" />
+          </div>
         </ThemeProvider>
       </body>
     </html>

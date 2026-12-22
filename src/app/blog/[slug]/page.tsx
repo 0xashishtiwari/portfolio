@@ -114,7 +114,7 @@ export default async function Blog({
   }).replace(/</g, "\\u003c");
 
   return (
-    <section id="blog">
+    <section id="blog" className="px-6 pt-24 pb-10">
       <script
         type="application/ld+json"
         suppressHydrationWarning

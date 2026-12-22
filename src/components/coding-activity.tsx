@@ -128,7 +128,7 @@ export default function CodingActivity() {
 
   if (!graph || !stats) {
     return (
-      <div className="soft-card mt-8 p-5 sm:p-6" aria-label="Loading GitHub activity">
+      <div className="border border-dashed border-border p-4 sm:p-5" aria-label="Loading GitHub activity">
         <div className="h-4 w-44 animate-pulse rounded bg-secondary motion-reduce:animate-none" />
         <div className="mt-4 h-[104px] w-full animate-pulse rounded-lg bg-secondary/60 motion-reduce:animate-none" />
       </div>
@@ -139,13 +139,13 @@ export default function CodingActivity() {
   const totalCells = weekCount * ROWS;
 
   return (
-    <div className="soft-card mt-8 p-5 sm:p-6">
+    <div className="border border-dashed border-border p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <a
           href={DATA.contact.social.GitHub.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 text-[15px] font-medium text-foreground transition-colors hover:text-accent-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
+          className="group inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-accent-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
         >
           <Icons.github
             className="size-4.5 transition-transform duration-200 ease-out group-hover:-translate-y-px motion-reduce:transition-none"

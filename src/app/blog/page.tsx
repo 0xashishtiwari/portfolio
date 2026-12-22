@@ -45,7 +45,7 @@ export default async function BlogPage({
   });
 
   return (
-    <section id="blog">
+    <section id="blog" className="px-6 pt-24 pb-10">
       <BlurFade delay={BLUR_FADE_DELAY}>
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
           <div>

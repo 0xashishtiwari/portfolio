@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { allPosts } from "content-collections";
 import {
@@ -38,6 +39,7 @@ import DottedWorldMap from "@/components/dotted-world-map";
 import CurrentlySection from "@/components/section/currently-section";
 import ProjectsSection from "@/components/section/projects-section";
 import SocialsSection from "@/components/section/socials-section";
+import AboutSection from "@/components/section/about-section";
 import BookshelfSection from "@/components/section/bookshelf-section";
 import CodingActivity from "@/components/coding-activity";
 
@@ -50,22 +52,22 @@ function latestPosts() {
 /* Grayscale tech glyphs for stack chips (brand SVGs + lucide fallbacks). */
 const mono = "size-[18px] text-neutral-500 dark:text-neutral-400";
 const SKILL_ICONS: Record<string, React.ReactNode> = {
-  "C++": <Cplusplus className="size-[18px] opacity-80 grayscale" aria-hidden />,
-  JavaScript: <Javascript className="size-[18px] opacity-80 grayscale" aria-hidden />,
+  "C++": <Cplusplus className="size-[20px] grayscale" aria-hidden />,
+  JavaScript: <Javascript className="size-[20px] grayscale" aria-hidden />,
   TypeScript: <Icons.typescript className={mono} aria-hidden />,
   React: <Icons.react className={mono} aria-hidden />,
   "Next.js": <Icons.nextjs className={mono} aria-hidden />,
   "Tailwind CSS": <Icons.tailwindcss className={mono} aria-hidden />,
-  "Node.js": <Nodejs className="size-[18px] opacity-80 grayscale" aria-hidden />,
+  "Node.js": <Nodejs className="size-[20px] grayscale" aria-hidden />,
   "Express.js": <Server className={mono} aria-hidden />,
   "REST APIs": <ArrowLeftRight className={mono} aria-hidden />,
   Authentication: <ShieldCheck className={mono} aria-hidden />,
   Microservices: <Network className={mono} aria-hidden />,
-  PostgreSQL: <Postgresql className="size-[18px] opacity-80 grayscale" aria-hidden />,
+  PostgreSQL: <Postgresql className="size-[20px] grayscale" aria-hidden />,
   MongoDB: <Leaf className={mono} aria-hidden />,
   Prisma: <Triangle className={mono} aria-hidden />,
   Redis: <Database className={mono} aria-hidden />,
-  Docker: <Docker className="size-[20px] opacity-80 grayscale" aria-hidden />,
+  Docker: <Docker className="size-[20px] grayscale" aria-hidden />,
   Dockerode: <Container className={mono} aria-hidden />,
   BullMQ: <ListOrdered className={mono} aria-hidden />,
   WebSockets: <Waves className={mono} aria-hidden />,
@@ -93,7 +95,7 @@ export default function Page() {
         <section aria-label="Introduction" className="relative z-10 px-6 pt-[176px] pb-10 sm:pt-[196px]">
           <Reveal>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
-              <h1 className="flex items-center gap-1.5 font-serif text-[27px] leading-none font-normal tracking-[0.01em] text-foreground sm:text-[29px]">
+              <h1 className="font-inter flex items-center gap-1.5 text-[26px] leading-none font-medium tracking-[-0.02em] text-foreground sm:text-[28px]">
                 {DATA.name}
                 <span
                   aria-hidden
@@ -160,9 +162,15 @@ export default function Page() {
             <div className="flex items-start gap-3">
               <span
                 aria-hidden
-                className="flex size-10 shrink-0 items-center justify-center rounded-md border border-dashed border-border bg-muted font-mono text-xs font-semibold text-muted-foreground"
+                className="flex size-10 shrink-0 items-center justify-center rounded-md border border-dashed border-border bg-white p-1"
               >
-                OI
+                <Image
+                  src={edu.logo}
+                  alt=""
+                  width={50}
+                  height={50}
+                  className="size-full object-contain"
+                />
               </span>
               <div className="min-w-0 flex-1">
                 <a
@@ -222,10 +230,10 @@ export default function Page() {
             {DATA.skillGroups.map((group, i) => (
               <div
                 key={group.label}
-                className="grid gap-x-6 gap-y-3 border-b border-border/70 px-6 py-5 last:border-b-0 sm:grid-cols-[168px_1fr] sm:items-start"
+                className="grid gap-x-5 gap-y-3 border-b border-border/70 px-6 py-4 last:border-b-0 sm:grid-cols-[152px_1fr] sm:items-start"
               >
-                <h3 className="flex items-start gap-2.5 pt-1.5 font-mono text-[13px] leading-relaxed font-normal text-muted-foreground">
-                  <span aria-hidden className="shrink-0 tabular-nums">
+                <h3 className="flex items-start gap-2.5 pt-1.5 font-mono text-[13px] leading-relaxed font-normal whitespace-nowrap text-muted-foreground">
+                  <span aria-hidden className="shrink-0 tabular-nums opacity-60">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span>{group.label}</span>
@@ -250,34 +258,7 @@ export default function Page() {
 
       {/* ── About ────────────────────────────────────────── */}
       <Reveal>
-        <section
-          id="about"
-          className="relative scroll-mt-24 border-t border-dashed border-border pt-6"
-          aria-labelledby="about-heading"
-        >
-          <SectionHeading title="Hello there !" id="about-heading" />
-          <ul className="max-w-[640px] list-disc space-y-2.5 px-6 py-4 pl-11 text-sm leading-relaxed text-muted-foreground">
-            <li>
-              I&apos;m Ashish, a CS undergraduate at OIST Bhopal who likes
-              taking products from a rough idea to the APIs, data models, and
-              interfaces people actually touch.
-            </li>
-            <li>
-              Most of my learning happens by building: shipping backends,
-              wiring up queues and containers, then breaking things until the
-              system makes sense.
-            </li>
-            <li>
-              Lately I&apos;ve been deep in AI-powered apps: multi-provider
-              LLM pipelines and agent workflows, using AI where it adds real
-              value instead of forcing it everywhere.
-            </li>
-            <li>
-              Outside of projects, I&apos;m usually on LeetCode, poking at new
-              tools, or turning a half-formed idea into the next build.
-            </li>
-          </ul>
-        </section>
+        <AboutSection />
       </Reveal>
 
       {/* ── Writing ──────────────────────────────────────── */}

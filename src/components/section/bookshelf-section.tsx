@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { memo, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { X } from "lucide-react";
 import SectionHeading from "@/components/section-heading";
 import SideNote from "@/components/side-note";
 import { cn } from "@/lib/utils";
@@ -181,26 +179,24 @@ const BOOKS: Book[] = [
 
 /** Kept in sync with the transition durations on the book layers below. */
 const MOVE_MS = 650;
-const COVER_MS = 750;
 
 /**
- * A real 3D book: closed showcase (spine + page block visible), then the
- * front cover swings open on its hinge to reveal the first page.
+ * A real 3D book shown closed: back cover, spine thickness, page block,
+ * and the front cover. The whole book rotates via `angle` (edge-on in
+ * its slot, flat facing the viewer once pulled out on the shelf).
  * Pure CSS 3D transforms: no library, no per-frame JS.
  */
 function Book3D({
   book,
   angle,
-  opened,
 }: {
   book: Book;
   /** whole-book rotateY: edge-on at the shelf, flat once pulled out */
   angle: number;
-  opened: boolean;
 }) {
   return (
     <div
-      className="book-3d relative transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+      className="book-3d relative transition-transform duration-[650ms] ease-[cubic-bezier(0.34,1.3,0.64,1)] [will-change:transform] motion-reduce:transition-none"
       style={{
         width: 340,
         height: 480,
@@ -250,68 +246,10 @@ function Book3D({
         }}
       />
 
-      {/* first page surface (revealed when the cover swings open). Like a
-          real page it is attached at the hinge and spans the full width;
-          the opened cover becomes the left half of the spread. */}
+      {/* front cover */}
       <div
-        aria-hidden
-        className="absolute top-[4px] right-[4px] bottom-[4px] left-0 overflow-hidden rounded-r-[3px] bg-[#fdfbf4] ring-1 ring-black/[0.04] dark:bg-[#2b2620] dark:ring-white/10"
-        style={{ transform: "translateZ(23px)" }}
-      />
-      <div
-        className="absolute top-[4px] right-[4px] bottom-[4px] left-0 overflow-hidden rounded-r-[3px] text-stone-800 dark:text-stone-200"
-        style={{ transform: "translateZ(24px)" }}
-      >
-        {/* gutter shadow along the spine fold at the hinge */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-black/[0.14] to-transparent dark:from-black/40"
-        />
-        <div className="flex h-full flex-col px-6 py-6">
-          <p className="font-mono text-[9px] font-medium tracking-[0.22em] text-stone-500 uppercase dark:text-stone-400">
-            Why this one stays
-          </p>
-          <h3 className="mt-1.5 font-serif text-[21px] leading-[1.15]">
-            {book.title}
-          </h3>
-          <p className="mt-0.5 text-[11px] text-stone-500 dark:text-stone-400">by {book.author}</p>
-          <p className="mt-3.5 text-[12.5px] leading-[1.65] text-stone-700 dark:text-stone-300">
-            {book.note}
-          </p>
-          <p className="mt-5 font-mono text-[9px] font-medium tracking-[0.22em] text-stone-500 uppercase dark:text-stone-400">
-            What stayed with me
-          </p>
-          <ul className="mt-2.5 space-y-2 text-[12px] leading-[1.55] text-stone-700 dark:text-stone-300">
-            {book.takeaways.map((item) => (
-              <li key={item} className="flex gap-2">
-                <span aria-hidden className="mt-[6px] size-1 shrink-0 rounded-full bg-[#e06a2c]" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
-            {book.tags.map((tag) => (
-              <span
-                key={tag}
-                className="inline-flex items-center rounded-md border border-dashed border-stone-400/70 px-2 py-0.5 text-[10px] font-medium text-stone-600 dark:border-stone-500/60 dark:text-stone-300"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* front cover: swings open on the left hinge */}
-      <div
-        className="book-cover absolute inset-0 transition-transform duration-[750ms] ease-[cubic-bezier(0.3,0.7,0.3,1)] motion-reduce:transition-none"
-        style={{
-          transformStyle: "preserve-3d",
-          transformOrigin: "left center",
-          transform: opened
-            ? "rotateY(-168deg) translateZ(28px)"
-            : "rotateY(0deg) translateZ(28px)",
-        }}
+        className="book-cover absolute inset-0"
+        style={{ transform: "translateZ(28px)" }}
       >
         {/* cover front */}
         <div
@@ -336,79 +274,50 @@ function Book3D({
           </div>
         </div>
 
-        {/* inside cover (seen after opening) */}
-        <div
-          className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-r-[5px] rounded-l-[2px] bg-[#f7f2e2] px-8 text-center text-stone-800 [backface-visibility:hidden] dark:bg-[#38302a] dark:text-stone-100"
-          style={{ transform: "rotateY(180deg)" }}
-        >
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-black/[0.08] to-transparent"
-          />
-          <p className="relative font-mono text-[9px] tracking-[0.3em] text-stone-500 uppercase dark:text-stone-400">
-            Inside cover
-          </p>
-          <p className="relative mt-3 font-serif text-[22px] leading-[1.15]">{book.title}</p>
-          <p className="relative mt-1.5 text-[11px] tracking-[0.18em] text-stone-500 uppercase dark:text-stone-400">
-            {book.author}
-          </p>
-          <div aria-hidden className="relative mt-5 h-px w-10 bg-[#e06a2c]" />
-          <div className="relative mt-5 space-y-3">
-            <p>
-              <span className="block font-mono text-[8px] font-medium tracking-[0.22em] text-stone-500 uppercase dark:text-stone-400">
-                Year
-              </span>
-              <span className="mt-0.5 block text-[12px] font-medium">{book.year}</span>
-            </p>
-            <p>
-              <span className="block font-mono text-[8px] font-medium tracking-[0.22em] text-stone-500 uppercase dark:text-stone-400">
-                Genre
-              </span>
-              <span className="mt-0.5 block text-[12px] font-medium">{book.genre}</span>
-            </p>
-          </div>
-          <p className="relative mt-6 font-serif text-[16px] leading-snug italic">
-            “{book.idea}”
-          </p>
-        </div>
       </div>
     </div>
   );
 }
 
-type Pulling = {
-  book: Book;
-  /** spine centre on screen when clicked */
-  cx: number;
-  cy: number;
-  height: number;
-};
+/** Shelf re-renders (hover/open state) don't need to rebuild the
+    layered 3D book when its props are unchanged. */
+const MemoizedBook3D = memo(Book3D);
 
 export default function BookshelfSection() {
-  const [pulling, setPulling] = useState<Pulling | null>(null);
-  // 0 = at the shelf, edge-on · 1 = centred, closed · 2 = cover open.
-  // Closing replays this backwards: 2 to 1 (cover shuts), then 1 to 0
-  // (flies back into its slot), and only then is it unmounted. Removing it
-  // mid-flight is what made the close pop out of existence.
-  const [phase, setPhase] = useState<0 | 1 | 2>(0);
-  const [isClosing, setIsClosing] = useState(false);
+  const [opened, setOpened] = useState<Book | null>(null);
+  // false = book in its slot (spine width, edge-on); true = pulled out,
+  // slot widened, front cover facing the viewer. Closing replays this
+  // backwards and only then unmounts the book, so it never pops away.
+  const [present, setPresent] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const timersRef = useRef<number[]>([]);
+  const rafRef = useRef<number[]>([]);
   const closingRef = useRef(false);
   const closeBookRef = useRef<() => void>(() => {});
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
   const reduceMotion = useReducedMotion();
 
   const clearTimers = () => {
     timersRef.current.forEach((t) => window.clearTimeout(t));
     timersRef.current = [];
+    rafRef.current.forEach((id) => cancelAnimationFrame(id));
+    rafRef.current = [];
   };
   const after = (ms: number, fn: () => void) => {
     timersRef.current.push(window.setTimeout(fn, ms));
   };
-
-  const moveMs = reduceMotion ? 0 : MOVE_MS;
-  const coverMs = reduceMotion ? 0 : COVER_MS;
+  // Double rAF: run fn once the just-mounted frame has actually painted,
+  // so the expand transition starts from a committed style (a fixed delay
+  // guesses at this and can fire before the first paint on a busy frame).
+  const afterNextFrame = (fn: () => void) => {
+    rafRef.current.push(
+      requestAnimationFrame(() =>
+        rafRef.current.push(requestAnimationFrame(fn))
+      )
+    );
+  };
 
   const openBook = (
     book: Book,
@@ -416,41 +325,31 @@ export default function BookshelfSection() {
   ) => {
     clearTimers();
     closingRef.current = false;
-    setIsClosing(false);
     triggerRef.current = e.currentTarget;
-    const r = e.currentTarget.getBoundingClientRect();
-    setPhase(0);
-    setPulling({ book, cx: r.left + r.width / 2, cy: r.top + r.height / 2, height: r.height });
-    // Lift off the shelf and settle centred, then swing the cover open.
-    after(reduceMotion ? 30 : 60, () => setPhase(1));
-    after(reduceMotion ? 60 : 60 + moveMs, () => setPhase(2));
-  };
-
-  const closeBook = () => {
-    if (!pulling || closingRef.current) return;
-    closingRef.current = true;
-    setIsClosing(true);
-    clearTimers();
-    const finish = () => {
-      setPulling(null);
-      closingRef.current = false;
-      setIsClosing(false);
-      triggerRef.current?.focus();
-      triggerRef.current = null;
-    };
-    if (phase === 2 && !reduceMotion) {
-      // Shut the cover first, then fly back to the slot.
-      setPhase(1);
-      after(coverMs + 30, () => setPhase(0));
-      after(coverMs + moveMs + 60, finish);
+    setOpened(book);
+    setPresent(false);
+    if (reduceMotion) {
+      after(30, () => setPresent(true));
     } else {
-      setPhase(0);
-      after(reduceMotion ? 30 : moveMs + 40, finish);
+      afterNextFrame(() => setPresent(true));
     }
   };
 
-  // Keep the Escape handler pointed at the latest closeBook (it closes
-  // differently depending on the current phase) without re-subscribing.
+  const closeBook = () => {
+    if (!opened || closingRef.current) return;
+    closingRef.current = true;
+    clearTimers();
+    setPresent(false);
+    after(reduceMotion ? 30 : MOVE_MS + 40, () => {
+      setOpened(null);
+      closingRef.current = false;
+      triggerRef.current?.focus({ preventScroll: true });
+      triggerRef.current = null;
+    });
+  };
+
+  // Keep the Escape handler pointed at the latest closeBook without
+  // re-subscribing.
   useEffect(() => {
     closeBookRef.current = closeBook;
   });
@@ -458,50 +357,42 @@ export default function BookshelfSection() {
   // Cancel any pending animation timers on unmount.
   useEffect(() => () => clearTimers(), []);
 
+  // Stagger the books in one by one the first time the shelf scrolls
+  // into view (the .book-in animation itself is disabled for
+  // reduced-motion users in globals.css).
   useEffect(() => {
-    if (!pulling) return;
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2, rootMargin: "0px 0px -10% 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!opened) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeBookRef.current();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [pulling]);
+  }, [opened]);
 
-  // Lock scroll + focus close while the book is out; hide the cat too.
+  // Move focus to the pulled-out book's put-back button once it is out.
   useEffect(() => {
-    if (!pulling) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const cat = document.getElementById("oneko");
-    const prevCatDisplay = cat?.style.display ?? "";
-    if (cat) cat.style.display = "none";
-    closeRef.current?.focus();
-    return () => {
-      document.body.style.overflow = prev;
-      if (cat) cat.style.display = prevCatDisplay;
-    };
-  }, [pulling]);
-
-  const vw = typeof window !== "undefined" ? window.innerWidth : 1024;
-  const vh = typeof window !== "undefined" ? window.innerHeight : 768;
-  // Fit the whole open spread (680×480) inside the viewport, whichever is tighter.
-  const fitScale = Math.min((vh - 110) / 480, (vw - 24) / 680);
-  const baseScale = vw < 420 ? 0.6 : vw < 640 ? 0.7 : vw < 1024 ? 0.9 : 1;
-  const finalScale = Math.max(0.34, Math.min(baseScale, fitScale));
-  const startScale = pulling ? pulling.height / 480 : 0.42;
-  const angle = phase === 0 ? -70 : 0;
-  // Phase 1 already sits half a cover-width right of centre, so when the
-  // cover swings open in phase 2 the spread lands centred, with no drift
-  // during the swing. Closing mirrors this: the cover shuts onto a book
-  // that is already in its centred spot, then the whole book flies home.
-  const pullTransform = pulling
-    ? phase === 0
-      ? `translate3d(${pulling.cx - vw / 2}px, ${pulling.cy - vh / 2}px, 0) scale(${startScale})`
-      : `translate3d(${170 * finalScale}px, 0, 0) scale(${finalScale})`
-    : undefined;
+    if (present) closeRef.current?.focus({ preventScroll: true });
+  }, [present]);
 
   return (
     <section
+      ref={sectionRef}
       id="bookshelf"
       className="relative scroll-mt-24 border-t border-dashed border-border pt-6"
       aria-labelledby="bookshelf-heading"
@@ -512,52 +403,115 @@ export default function BookshelfSection() {
       <div className="px-6 pt-5 pb-6">
         <ul
           aria-label="Books on my shelf. Activate a book to open it"
-          className="flex items-end justify-center gap-[5px] overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex items-end justify-center gap-[5px] overflow-x-auto px-1 pt-2 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {BOOKS.map((book) => (
-            <li key={book.title} className="shrink-0">
-              <button
-                type="button"
-                onClick={(e) => openBook(book, e)}
-                aria-haspopup="dialog"
-                aria-expanded={pulling?.book.title === book.title}
-                aria-label={`Pull ${book.title} from the shelf`}
-                title={`${book.title} by ${book.author}`}
+          {BOOKS.map((book, i) => {
+            const isOpen = opened?.title === book.title;
+            const finalScale = book.height / 480;
+            const openWidth = Math.round(340 * finalScale);
+            // scale at which the edge-on book projects to spine width:
+            // 340*cos(70°) + 56*sin(70°) ≈ 169
+            const startScale = book.width / 169;
+            return (
+              <li
+                key={book.title}
                 className={cn(
-                  "group relative flex cursor-pointer flex-col items-center overflow-hidden rounded-t-[3px] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06),1px_0_2px_rgba(0,0,0,0.08),0_8px_18px_-10px_rgba(0,0,0,0.35)] ring-1 ring-inset ring-black/10 transition-[transform,opacity] duration-200 ease-out hover:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-[0.98] dark:ring-white/20 dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1),0_10px_22px_-10px_rgba(0,0,0,0.9)] motion-reduce:transition-none motion-reduce:hover:translate-y-0",
-                  // spineClass carries the text colour too: without it on the
-                  // button, titles inherit the page colour and vanish on
-                  // half the spines in each theme.
-                  book.spineClass,
-                  pulling?.book.title === book.title && "opacity-0"
+                  "relative shrink-0 transition-[width] duration-[650ms] ease-[cubic-bezier(0.34,1.3,0.64,1)] motion-reduce:transition-none",
+                  inView ? "book-in" : "opacity-0"
                 )}
-                style={{ height: book.height, width: book.width }}
+                style={{
+                  height: book.height,
+                  width: isOpen && present ? openWidth : book.width,
+                  ...(inView ? { animationDelay: `${i * 70}ms` } : {}),
+                }}
               >
-                <span
-                  className={`absolute inset-0 ${book.spineClass}`}
-                  aria-hidden
-                />
-                <span
-                  aria-hidden
-                  className="absolute inset-x-2 top-2.5 h-px bg-current opacity-25"
-                />
-                <span
-                  aria-hidden
-                  className="absolute inset-x-2 bottom-14 h-px bg-current opacity-25"
-                />
-                <span className="relative flex flex-1 items-center justify-center py-4">
+                <button
+                  type="button"
+                  onClick={(e) => openBook(book, e)}
+                  aria-expanded={isOpen}
+                  aria-label={
+                    isOpen
+                      ? `${book.title} is open`
+                      : `Open ${book.title} by ${book.author}`
+                  }
+                  title={`${book.title} by ${book.author}`}
+                  tabIndex={isOpen && present ? -1 : undefined}
+                  className={cn(
+                    "group relative flex h-full w-full cursor-pointer flex-col items-center overflow-hidden rounded-t-[3px] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06),1px_0_2px_rgba(0,0,0,0.08),0_8px_18px_-10px_rgba(0,0,0,0.35)] ring-1 ring-inset ring-black/10 transition-[transform,opacity] duration-200 ease-out hover:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-[0.98] dark:ring-white/20 dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1),0_10px_22px_-10px_rgba(0,0,0,0.9)] motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+                    // spineClass carries the text colour too: without it on the
+                    // button, titles inherit the page colour and vanish on
+                    // half the spines in each theme. The spine hides while
+                    // its book is pulled out and fades back under it as the
+                    // book returns, so the slot is never empty.
+                    book.spineClass,
+                    isOpen &&
+                      present &&
+                      "pointer-events-none opacity-0"
+                  )}
+                >
                   <span
-                    className={`whitespace-nowrap [writing-mode:vertical-rl] ${book.titleClass}`}
-                  >
-                    {book.title}
+                    className={`absolute inset-0 ${book.spineClass}`}
+                    aria-hidden
+                  />
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-2 top-2.5 h-px bg-current opacity-25"
+                  />
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-2 bottom-14 h-px bg-current opacity-25"
+                  />
+                  <span className="relative flex flex-1 items-center justify-center py-4">
+                    <span
+                      className={`whitespace-nowrap [writing-mode:vertical-rl] ${book.titleClass}`}
+                    >
+                      {book.title}
+                    </span>
                   </span>
-                </span>
-                <span className="relative pb-3 whitespace-nowrap text-[8px] font-medium tracking-[0.14em] uppercase opacity-60 [writing-mode:vertical-rl]">
-                  {book.author}
-                </span>
-              </button>
-            </li>
-          ))}
+                  <span className="relative pb-3 whitespace-nowrap text-[8px] font-medium tracking-[0.14em] uppercase opacity-60 [writing-mode:vertical-rl]">
+                    {book.author}
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <>
+                    {/* soft shadow pooled under the pulled-out book */}
+                    <div
+                      aria-hidden
+                      className="absolute -bottom-1.5 left-1/2 h-3 w-[85%] -translate-x-1/2 rounded-full bg-black/30 blur-md transition-opacity duration-[650ms] motion-reduce:transition-none dark:bg-black/50"
+                      style={{ opacity: present ? 1 : 0 }}
+                    />
+                    <div className="absolute bottom-0 left-0 h-full w-full [perspective:1200px]">
+                      {/* absolute bottom-0 anchors the 480px layout box to
+                          the shelf baseline: scaling from a top-anchored
+                          box would render the book below the shelf */}
+                      <div
+                        className="absolute bottom-0 left-0 origin-bottom-left transition-[transform,opacity] duration-[650ms] ease-[cubic-bezier(0.34,1.3,0.64,1)] [will-change:transform] motion-reduce:transition-none"
+                        style={{
+                          transform: `translateY(${present ? -6 : 0}px) scale(${present ? finalScale : startScale})`,
+                          opacity: present ? 1 : 0,
+                        }}
+                      >
+                        <MemoizedBook3D
+                          book={book}
+                          angle={present ? 0 : -70}
+                        />
+                      </div>
+                      {/* click-catcher over the pulled-out book; also the
+                          keyboard close target (focus lands here on open) */}
+                      <button
+                        ref={closeRef}
+                        type="button"
+                        aria-label={`Put ${book.title} back on the shelf`}
+                        onClick={closeBook}
+                        className="absolute inset-0 h-full w-full cursor-pointer focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                      />
+                    </div>
+                  </>
+                )}
+              </li>
+            );
+          })}
         </ul>
 
         {/* shelf plank */}
@@ -565,74 +519,8 @@ export default function BookshelfSection() {
           aria-hidden
           className="mx-auto mt-0 h-3 max-w-[640px] rounded-full bg-neutral-300/80 shadow-[0_10px_20px_-10px_rgba(0,0,0,0.25)] dark:bg-neutral-700/80 dark:shadow-[0_12px_24px_-12px_rgba(0,0,0,0.9)]"
         />
-        <p className="mt-3 text-center font-mono text-[11px] text-muted-foreground/80">
-          Click a book to open it
-        </p>
+
       </div>
-
-      {/* Pulled-out book: no card. The book itself travels from the
-          clicked spine to centre stage, then its cover swings open.
-          Portalled to the body: inside the scroll-reveal wrapper a
-          transformed ancestor would trap position:fixed to that wrapper,
-          shrinking the stage to the section box instead of the viewport. */}
-      {pulling &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${pulling.book.title} by ${pulling.book.author}`}
-            className="fixed inset-0 z-50"
-            style={{ perspective: "1800px" }}
-          >
-          <button
-            type="button"
-            aria-label="Put the book back"
-            onClick={closeBook}
-            className="absolute inset-0 cursor-default bg-black/20 backdrop-blur-[3px] dark:bg-black/60"
-          />
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={closeBook}
-            aria-label="Put the book back on the shelf"
-            className="absolute top-4 right-4 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full border border-black/5 bg-white/90 text-neutral-700 shadow-[0_2px_10px_rgba(0,0,0,0.18)] transition hover:bg-white focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:bg-neutral-800/90 dark:text-neutral-200"
-          >
-            <X className="size-5" aria-hidden />
-          </button>
-
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div
-              className="relative transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] [transform-style:preserve-3d] motion-reduce:transition-none"
-              style={{ transform: pullTransform }}
-            >
-              {/* floor shadow: rides along under the book instead of sitting
-                  at centre stage while the book is still at the shelf */}
-              <div
-                aria-hidden
-                className={cn(
-                  "absolute -bottom-4 h-5 -translate-x-1/2 rounded-full bg-black/35 blur-xl transition-[left,width,opacity] duration-[650ms] ease-out motion-reduce:transition-none",
-                  phase === 2 ? "left-0 w-[200%]" : "left-1/2 w-[110%]"
-                )}
-                style={{ opacity: phase === 0 ? 0 : 1 }}
-              />
-              <Book3D
-                book={pulling.book}
-                angle={angle}
-                opened={phase === 2}
-              />
-            </div>
-          </div>
-
-          <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 font-mono text-[10px] tracking-[0.18em] whitespace-nowrap text-foreground/70 uppercase dark:text-white/80">
-            {isClosing
-              ? "Putting it back on the shelf…"
-              : phase === 2
-                ? "Click outside or press esc to put it back"
-                : "Pulling it off the shelf…"}
-          </p>
-          </div>,
-          document.body
-        )}
     </section>
   );
 }

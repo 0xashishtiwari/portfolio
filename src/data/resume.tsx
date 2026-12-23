@@ -27,11 +27,11 @@ export const DATA = {
       items: ["Node.js", "Express.js", "REST APIs", "Authentication", "Microservices"],
     },
     {
-      label: "Databases & Caching",
+      label: "Databases",
       items: ["PostgreSQL", "MongoDB", "Prisma", "Redis"],
     },
     {
-      label: "Infrastructure & Systems",
+      label: "Infrastructure",
       items: ["Docker", "Dockerode", "BullMQ", "WebSockets"],
     },
     {
@@ -133,6 +133,7 @@ export const DATA = {
   education: [
     {
       school: "Oriental Institute of Science and Technology, Bhopal",
+      logo: "/oriental-emblem.webp",
       href: "https://oriental.ac.in",
       degree: "Bachelor of Technology in Computer Science and Engineering",
       start: "2023",

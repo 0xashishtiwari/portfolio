@@ -240,6 +240,24 @@
     .book-cover, .book-3d { transition: none !important; }
   }
 
+  /* Bookshelf entrance: spines land one by one (staggered via
+     per-book animation-delay) when the shelf scrolls into view. */
+  @keyframes book-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .book-in {
+      animation: book-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     body {
       transition: none;
@@ -339,24 +357,26 @@
      Per-cell negative animation-delay syncs the shrink with the snake head. */
   @media (prefers-reduced-motion: no-preference) {
     .contrib-eat {
-      animation: contrib-eat var(--snake-dur, 9s) linear infinite;
+      animation: contrib-eat var(--snake-dur, 30s) linear infinite;
     }
   }
 
+  /* Quick gulp localized behind the snake head (~2.5% of the loop,
+     roughly 9 cells) rather than a slow ripple trailing ~41 cells. */
   @keyframes contrib-eat {
     0% {
       transform: scale(1);
       opacity: 1;
     }
-    3% {
+    0.8% {
       transform: scale(0.3);
       opacity: 0.3;
     }
-    7% {
-      transform: scale(1.12);
+    1.6% {
+      transform: scale(1.08);
       opacity: 1;
     }
-    11%,
+    2.5%,
     100% {
       transform: scale(1);
       opacity: 1;

@@ -12,9 +12,16 @@ type Contribution = {
 };
 
 const CELL = 10;
-const STEP = CELL + 3;
+// 12px step keeps the full year (53 weeks) inside the card at desktop
+// widths instead of overflowing into a hidden horizontal scroll.
+const STEP = CELL + 2;
 const ROWS = 7;
-const SNAKE_SECONDS = 9;
+// One loop crosses ~370 cells: 9s was ~41 cells/s (a blur). 30s is a
+// calm ~12 cells/s, and the eat ripple below is tuned to match.
+const SNAKE_SECONDS = 30;
+// Snake body length, in pathLength units (1000 = whole path):
+// ~17 cells behind the head, instead of the previous ~55-cell bar.
+const TRAIL_LENGTH = 45;
 const MONTHS = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
@@ -264,26 +271,29 @@ export default function CodingActivity() {
                   d={path}
                   fill="none"
                   stroke="var(--accent-solid)"
-                  strokeWidth={5}
+                  strokeWidth={3}
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  opacity={0.5}
+                  opacity={0.35}
                   pathLength={1000}
-                  strokeDasharray="150 850"
+                  strokeDasharray={`${TRAIL_LENGTH} ${1000 - TRAIL_LENGTH}`}
                 >
                   <animate
                     attributeName="stroke-dashoffset"
-                    from="150"
-                    to="-850"
+                    from={TRAIL_LENGTH}
+                    to={TRAIL_LENGTH - 1000}
                     dur={`${SNAKE_SECONDS}s`}
                     repeatCount="indefinite"
                   />
                 </path>
                 <g>
+                  {/* rotate="auto" keeps the eyes facing the direction of
+                      travel (they pointed backwards on right-to-left rows) */}
                   <animateMotion
                     dur={`${SNAKE_SECONDS}s`}
                     repeatCount="indefinite"
                     path={path}
+                    rotate="auto"
                   />
                   <circle
                     r={5.5}

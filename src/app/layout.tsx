@@ -23,7 +23,7 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-// Serif: hero name, torn-paper year labels, handwritten margin notes
+// Serif: torn-paper year labels, handwritten margin notes
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   variable: "--font-instrument",
